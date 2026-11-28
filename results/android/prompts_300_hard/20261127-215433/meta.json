@@ -1,0 +1,16 @@
+{
+  "device": "Pixel 7",
+  "threads": 4,
+  "cores": "4-7",
+  "models": "smollm2-360m-instruct",
+  "quants": "fp16,q8_0",
+  "kvs": "f16",
+  "runs": 1,
+  "n_predict": 256,
+  "ctx": 4096,
+  "port": 8089,
+  "llama": "/data/data/com.termux/files/home/EfficientAIQuantizationComparison/llama.cpp",
+  "models_dir": "/data/data/com.termux/files/home/EfficientAIQuantizationComparison/models",
+  "prompts": "data/prompts_300_hard.jsonl",
+  "platform": "Android-13-aarch64-64bit"
+}

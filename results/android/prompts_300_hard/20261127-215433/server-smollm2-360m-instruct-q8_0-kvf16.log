@@ -1,0 +1,1093 @@
+warning: not compiled with GPU offload support, --gpu-layers option will be ignored
+warning: see main README.md for information on enabling GPU BLAS support
+INFO [                    main] build info | tid="535900505336" timestamp=1795840579 build=1 commit="2fb9267"
+INFO [                    main] system info | tid="535900505336" timestamp=1795840579 n_threads=4 n_threads_batch=-1 total_threads=8 system_info="AVX = 0 | AVX_VNNI = 0 | AVX2 = 0 | AVX512 = 0 | AVX512_VBMI = 0 | AVX512_VNNI = 0 | AVX512_BF16 = 0 | FMA = 0 | NEON = 1 | SVE = 0 | ARM_FMA = 1 | F16C = 0 | FP16_VA = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 0 | SSSE3 = 0 | VSX = 0 | MATMUL_INT8 = 0 | LLAMAFILE = 1 | "
+INFO [                    main] HTTP server is listening | tid="535900505336" timestamp=1795840579 port="8089" n_threads_http="7" hostname="127.0.0.1"
+INFO [                    main] loading model | tid="535900505336" timestamp=1795840579 port="8089" n_threads_http="7" hostname="127.0.0.1"
+llama_model_loader: loaded meta data with 37 key-value pairs and 290 tensors from /data/data/com.termux/files/home/EfficientAIQuantizationComparison/models/smollm2-360m-instruct-q8_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Smollm2 360M 8k Lc100K Mix1 Ep2
+llama_model_loader: - kv   3:                       general.organization str              = Loubnabnl
+llama_model_loader: - kv   4:                           general.finetune str              = 8k-lc100k-mix1-ep2
+llama_model_loader: - kv   5:                           general.basename str              = smollm2
+llama_model_loader: - kv   6:                         general.size_label str              = 360M
+llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+llama_model_loader: - kv   8:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv   9:                          llama.block_count u32              = 32
+llama_model_loader: - kv  10:                       llama.context_length u32              = 8192
+llama_model_loader: - kv  11:                     llama.embedding_length u32              = 960
+llama_model_loader: - kv  12:                  llama.feed_forward_length u32              = 2560
+llama_model_loader: - kv  13:                 llama.attention.head_count u32              = 15
+llama_model_loader: - kv  14:              llama.attention.head_count_kv u32              = 5
+llama_model_loader: - kv  15:                       llama.rope.freq_base f32              = 100000.000000
+llama_model_loader: - kv  16:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  17:                          general.file_type u32              = 7
+llama_model_loader: - kv  18:                           llama.vocab_size u32              = 49152
+llama_model_loader: - kv  19:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  20:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  21:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  22:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  23:                         tokenizer.ggml.pre str              = smollm
+llama_model_loader: - kv  24:                      tokenizer.ggml.tokens arr[str,49152]   = ["<|endoftext|>", "<|im_start|>", "<|...
+llama_model_loader: - kv  25:                  tokenizer.ggml.token_type arr[i32,49152]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  26:                      tokenizer.ggml.merges arr[str,48900]   = ["Ġ t", "Ġ a", "i n", "h e", "Ġ Ġ...
+llama_model_loader: - kv  27:                tokenizer.ggml.bos_token_id u32              = 1
+llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 2
+llama_model_loader: - kv  29:            tokenizer.ggml.unknown_token_id u32              = 0
+llama_model_loader: - kv  30:            tokenizer.ggml.padding_token_id u32              = 2
+llama_model_loader: - kv  31:                    tokenizer.chat_template str              = {% for message in messages %}{% if lo...
+llama_model_loader: - kv  32:               general.quantization_version u32              = 2
+llama_model_loader: - kv  33:                      quantize.imatrix.file str              = /models_out/SmolLM2-360M-Instruct-GGU...
+llama_model_loader: - kv  34:                   quantize.imatrix.dataset str              = /training_dir/calibration_datav3.txt
+llama_model_loader: - kv  35:             quantize.imatrix.entries_count i32              = 224
+llama_model_loader: - kv  36:              quantize.imatrix.chunks_count i32              = 141
+llama_model_loader: - type  f32:   65 tensors
+llama_model_loader: - type q8_0:  225 tensors
+llm_load_vocab: special tokens cache size = 17
+llm_load_vocab: token to piece cache size = 0.3170 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = llama
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 49152
+llm_load_print_meta: n_merges         = 48900
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 8192
+llm_load_print_meta: n_embd           = 960
+llm_load_print_meta: n_layer          = 32
+llm_load_print_meta: n_head           = 15
+llm_load_print_meta: n_head_kv        = 5
+llm_load_print_meta: n_rot            = 64
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 64
+llm_load_print_meta: n_embd_head_v    = 64
+llm_load_print_meta: n_gqa            = 3
+llm_load_print_meta: n_embd_k_gqa     = 320
+llm_load_print_meta: n_embd_v_gqa     = 320
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-05
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 2560
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 0
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 100000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 8192
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: model type       = 3B
+llm_load_print_meta: model ftype      = Q8_0
+llm_load_print_meta: model params     = 361.82 M
+llm_load_print_meta: model size       = 366.80 MiB (8.50 BPW) 
+llm_load_print_meta: general.name     = Smollm2 360M 8k Lc100K Mix1 Ep2
+llm_load_print_meta: BOS token        = 1 '<|im_start|>'
+llm_load_print_meta: EOS token        = 2 '<|im_end|>'
+llm_load_print_meta: UNK token        = 0 '<|endoftext|>'
+llm_load_print_meta: PAD token        = 2 '<|im_end|>'
+llm_load_print_meta: LF token         = 143 'Ä'
+llm_load_print_meta: EOT token        = 2 '<|im_end|>'
+llm_load_print_meta: max token length = 162
+llm_load_tensors: ggml ctx size =    0.14 MiB
+llm_load_tensors:        CPU buffer size =   366.80 MiB
+...............................................................................
+llama_new_context_with_model: n_ctx      = 4096
+llama_new_context_with_model: n_batch    = 2048
+llama_new_context_with_model: n_ubatch   = 512
+llama_new_context_with_model: flash_attn = 1
+llama_new_context_with_model: freq_base  = 100000.0
+llama_new_context_with_model: freq_scale = 1
+llama_kv_cache_init:        CPU KV buffer size =   160.00 MiB
+llama_new_context_with_model: KV self size  =  160.00 MiB, K (f16):   80.00 MiB, V (f16):   80.00 MiB
+llama_new_context_with_model:        CPU  output buffer size =     0.38 MiB
+llama_new_context_with_model:        CPU compute buffer size =    97.88 MiB
+llama_new_context_with_model: graph nodes  = 903
+llama_new_context_with_model: graph splits = 1
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795840579 remote_addr="127.0.0.1" remote_port=50530 status=503 method="GET" path="/health" params={}
+INFO [                    init] initializing slots | tid="535900505336" timestamp=1795840579 n_slots=1
+INFO [                    init] new slot | tid="535900505336" timestamp=1795840579 id_slot=0 n_ctx_slot=4096
+INFO [                    main] model loaded | tid="535900505336" timestamp=1795840579
+INFO [                    main] chat template | tid="535900505336" timestamp=1795840579 chat_example="<|im_start|>system\nYou are a helpful assistant<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHi there<|im_end|>\n<|im_start|>user\nHow are you?<|im_end|>\n<|im_start|>assistant\n" built_in=true
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840579
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795840580 remote_addr="127.0.0.1" remote_port=50534 status=200 method="GET" path="/health" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840580 id_slot=0 id_task=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840580 id_slot=0 id_task=0 p0=0
+INFO [           print_timings] prompt eval time     =    2471.28 ms /   247 tokens (   10.01 ms per token,    99.95 tokens per second) | tid="535900505336" timestamp=1795840590 id_slot=0 id_task=0 t_prompt_processing=2471.275 n_prompt_tokens_processed=247 t_token=10.005161943319838 n_tokens_second=99.9484071987132
+INFO [           print_timings] generation eval time =    7698.01 ms /   256 runs   (   30.07 ms per token,    33.26 tokens per second) | tid="535900505336" timestamp=1795840590 id_slot=0 id_task=0 t_token_generation=7698.008 n_decoded=256 t_token=30.07034375 n_tokens_second=33.25535645065581
+INFO [           print_timings]           total time =   10169.28 ms | tid="535900505336" timestamp=1795840590 id_slot=0 id_task=0 t_prompt_processing=2471.275 t_token_generation=7698.008 t_total=10169.283
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840590 id_slot=0 id_task=0 n_ctx=4096 n_past=502 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840590
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795840590 remote_addr="127.0.0.1" remote_port=50544 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840590 id_slot=0 id_task=257
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840590 id_slot=0 id_task=257 p0=0
+INFO [           print_timings] prompt eval time     =    2262.74 ms /   213 tokens (   10.62 ms per token,    94.13 tokens per second) | tid="535900505336" timestamp=1795840600 id_slot=0 id_task=257 t_prompt_processing=2262.743 n_prompt_tokens_processed=213 t_token=10.623206572769952 n_tokens_second=94.13353615501187
+INFO [           print_timings] generation eval time =    7928.97 ms /   256 runs   (   30.97 ms per token,    32.29 tokens per second) | tid="535900505336" timestamp=1795840600 id_slot=0 id_task=257 t_token_generation=7928.965 n_decoded=256 t_token=30.97251953125 n_tokens_second=32.286685588850496
+INFO [           print_timings]           total time =   10191.71 ms | tid="535900505336" timestamp=1795840600 id_slot=0 id_task=257 t_prompt_processing=2262.743 t_token_generation=7928.965 t_total=10191.708
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840600 id_slot=0 id_task=257 n_ctx=4096 n_past=468 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840600
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795840600 remote_addr="127.0.0.1" remote_port=52314 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840600 id_slot=0 id_task=514
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840600 id_slot=0 id_task=514 p0=0
+INFO [           print_timings] prompt eval time     =    2283.01 ms /   191 tokens (   11.95 ms per token,    83.66 tokens per second) | tid="535900505336" timestamp=1795840610 id_slot=0 id_task=514 t_prompt_processing=2283.012 n_prompt_tokens_processed=191 t_token=11.952942408376964 n_tokens_second=83.66140870043608
+INFO [           print_timings] generation eval time =    7914.01 ms /   256 runs   (   30.91 ms per token,    32.35 tokens per second) | tid="535900505336" timestamp=1795840610 id_slot=0 id_task=514 t_token_generation=7914.009 n_decoded=256 t_token=30.91409765625 n_tokens_second=32.34770139887382
+INFO [           print_timings]           total time =   10197.02 ms | tid="535900505336" timestamp=1795840610 id_slot=0 id_task=514 t_prompt_processing=2283.012 t_token_generation=7914.009 t_total=10197.021
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840610 id_slot=0 id_task=514 n_ctx=4096 n_past=446 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840610
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795840610 remote_addr="127.0.0.1" remote_port=44466 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840610 id_slot=0 id_task=771
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840610 id_slot=0 id_task=771 p0=0
+INFO [           print_timings] prompt eval time     =    2647.00 ms /   216 tokens (   12.25 ms per token,    81.60 tokens per second) | tid="535900505336" timestamp=1795840621 id_slot=0 id_task=771 t_prompt_processing=2646.999 n_prompt_tokens_processed=216 t_token=12.254624999999999 n_tokens_second=81.60184420167897
+INFO [           print_timings] generation eval time =    8208.22 ms /   256 runs   (   32.06 ms per token,    31.19 tokens per second) | tid="535900505336" timestamp=1795840621 id_slot=0 id_task=771 t_token_generation=8208.215 n_decoded=256 t_token=32.06333984375 n_tokens_second=31.18826687653771
+INFO [           print_timings]           total time =   10855.21 ms | tid="535900505336" timestamp=1795840621 id_slot=0 id_task=771 t_prompt_processing=2646.999 t_token_generation=8208.215 t_total=10855.214
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840621 id_slot=0 id_task=771 n_ctx=4096 n_past=471 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840621
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795840621 remote_addr="127.0.0.1" remote_port=53998 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840621 id_slot=0 id_task=1028
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840621 id_slot=0 id_task=1028 p0=0
+INFO [           print_timings] prompt eval time     =    3140.25 ms /   249 tokens (   12.61 ms per token,    79.29 tokens per second) | tid="535900505336" timestamp=1795840632 id_slot=0 id_task=1028 t_prompt_processing=3140.247 n_prompt_tokens_processed=249 t_token=12.611433734939759 n_tokens_second=79.29312566814012
+INFO [           print_timings] generation eval time =    8313.14 ms /   256 runs   (   32.47 ms per token,    30.79 tokens per second) | tid="535900505336" timestamp=1795840632 id_slot=0 id_task=1028 t_token_generation=8313.141 n_decoded=256 t_token=32.47320703125 n_tokens_second=30.794617822553473
+INFO [           print_timings]           total time =   11453.39 ms | tid="535900505336" timestamp=1795840632 id_slot=0 id_task=1028 t_prompt_processing=3140.247 t_token_generation=8313.141 t_total=11453.387999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840632 id_slot=0 id_task=1028 n_ctx=4096 n_past=504 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840632
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795840632 remote_addr="127.0.0.1" remote_port=44174 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840632 id_slot=0 id_task=1285
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840632 id_slot=0 id_task=1285 p0=0
+INFO [           print_timings] prompt eval time     =    3254.39 ms /   247 tokens (   13.18 ms per token,    75.90 tokens per second) | tid="535900505336" timestamp=1795840644 id_slot=0 id_task=1285 t_prompt_processing=3254.393 n_prompt_tokens_processed=247 t_token=13.17568016194332 n_tokens_second=75.89741005465535
+INFO [           print_timings] generation eval time =    8404.26 ms /   256 runs   (   32.83 ms per token,    30.46 tokens per second) | tid="535900505336" timestamp=1795840644 id_slot=0 id_task=1285 t_token_generation=8404.262 n_decoded=256 t_token=32.8291484375 n_tokens_second=30.460735279314232
+INFO [           print_timings]           total time =   11658.66 ms | tid="535900505336" timestamp=1795840644 id_slot=0 id_task=1285 t_prompt_processing=3254.393 t_token_generation=8404.262 t_total=11658.655
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840644 id_slot=0 id_task=1285 n_ctx=4096 n_past=502 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840644
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795840644 remote_addr="127.0.0.1" remote_port=39836 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840644 id_slot=0 id_task=1542
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840644 id_slot=0 id_task=1542 p0=0
+INFO [           print_timings] prompt eval time     =    2733.99 ms /   213 tokens (   12.84 ms per token,    77.91 tokens per second) | tid="535900505336" timestamp=1795840655 id_slot=0 id_task=1542 t_prompt_processing=2733.994 n_prompt_tokens_processed=213 t_token=12.835652582159625 n_tokens_second=77.90799833503658
+INFO [           print_timings] generation eval time =    8259.45 ms /   256 runs   (   32.26 ms per token,    30.99 tokens per second) | tid="535900505336" timestamp=1795840655 id_slot=0 id_task=1542 t_token_generation=8259.453 n_decoded=256 t_token=32.26348828125 n_tokens_second=30.99478863794007
+INFO [           print_timings]           total time =   10993.45 ms | tid="535900505336" timestamp=1795840655 id_slot=0 id_task=1542 t_prompt_processing=2733.994 t_token_generation=8259.453 t_total=10993.447
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840655 id_slot=0 id_task=1542 n_ctx=4096 n_past=468 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840655
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795840655 remote_addr="127.0.0.1" remote_port=39034 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840655 id_slot=0 id_task=1799
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840655 id_slot=0 id_task=1799 p0=0
+INFO [           print_timings] prompt eval time     =    2605.02 ms /   191 tokens (   13.64 ms per token,    73.32 tokens per second) | tid="535900505336" timestamp=1795840666 id_slot=0 id_task=1799 t_prompt_processing=2605.019 n_prompt_tokens_processed=191 t_token=13.638842931937171 n_tokens_second=73.32000265641057
+INFO [           print_timings] generation eval time =    8164.10 ms /   256 runs   (   31.89 ms per token,    31.36 tokens per second) | tid="535900505336" timestamp=1795840666 id_slot=0 id_task=1799 t_token_generation=8164.105 n_decoded=256 t_token=31.89103515625 n_tokens_second=31.356774563776437
+INFO [           print_timings]           total time =   10769.12 ms | tid="535900505336" timestamp=1795840666 id_slot=0 id_task=1799 t_prompt_processing=2605.019 t_token_generation=8164.105 t_total=10769.124
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840666 id_slot=0 id_task=1799 n_ctx=4096 n_past=446 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840666
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795840666 remote_addr="127.0.0.1" remote_port=56134 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840666 id_slot=0 id_task=2056
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840666 id_slot=0 id_task=2056 p0=0
+INFO [           print_timings] prompt eval time     =    2792.57 ms /   216 tokens (   12.93 ms per token,    77.35 tokens per second) | tid="535900505336" timestamp=1795840677 id_slot=0 id_task=2056 t_prompt_processing=2792.567 n_prompt_tokens_processed=216 t_token=12.928550925925926 n_tokens_second=77.34818896019326
+INFO [           print_timings] generation eval time =    8332.92 ms /   256 runs   (   32.55 ms per token,    30.72 tokens per second) | tid="535900505336" timestamp=1795840677 id_slot=0 id_task=2056 t_token_generation=8332.918 n_decoded=256 t_token=32.5504609375 n_tokens_second=30.72153116111307
+INFO [           print_timings]           total time =   11125.49 ms | tid="535900505336" timestamp=1795840677 id_slot=0 id_task=2056 t_prompt_processing=2792.567 t_token_generation=8332.918 t_total=11125.485
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840677 id_slot=0 id_task=2056 n_ctx=4096 n_past=471 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840677
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795840677 remote_addr="127.0.0.1" remote_port=60848 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840677 id_slot=0 id_task=2313
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840677 id_slot=0 id_task=2313 p0=0
+INFO [           print_timings] prompt eval time     =    3313.65 ms /   249 tokens (   13.31 ms per token,    75.14 tokens per second) | tid="535900505336" timestamp=1795840689 id_slot=0 id_task=2313 t_prompt_processing=3313.646 n_prompt_tokens_processed=249 t_token=13.307815261044178 n_tokens_second=75.14381439658912
+INFO [           print_timings] generation eval time =    8391.38 ms /   256 runs   (   32.78 ms per token,    30.51 tokens per second) | tid="535900505336" timestamp=1795840689 id_slot=0 id_task=2313 t_token_generation=8391.38 n_decoded=256 t_token=32.778828125 n_tokens_second=30.50749697904278
+INFO [           print_timings]           total time =   11705.03 ms | tid="535900505336" timestamp=1795840689 id_slot=0 id_task=2313 t_prompt_processing=3313.646 t_token_generation=8391.38 t_total=11705.026
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840689 id_slot=0 id_task=2313 n_ctx=4096 n_past=504 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840689
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795840689 remote_addr="127.0.0.1" remote_port=55296 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840689 id_slot=0 id_task=2570
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840689 id_slot=0 id_task=2570 p0=0
+INFO [           print_timings] prompt eval time     =    2585.58 ms /   190 tokens (   13.61 ms per token,    73.48 tokens per second) | tid="535900505336" timestamp=1795840699 id_slot=0 id_task=2570 t_prompt_processing=2585.584 n_prompt_tokens_processed=190 t_token=13.608336842105262 n_tokens_second=73.48436562107439
+INFO [           print_timings] generation eval time =    8090.00 ms /   256 runs   (   31.60 ms per token,    31.64 tokens per second) | tid="535900505336" timestamp=1795840699 id_slot=0 id_task=2570 t_token_generation=8090.0 n_decoded=256 t_token=31.6015625 n_tokens_second=31.644004944375773
+INFO [           print_timings]           total time =   10675.58 ms | tid="535900505336" timestamp=1795840699 id_slot=0 id_task=2570 t_prompt_processing=2585.584 t_token_generation=8090.0 t_total=10675.583999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840699 id_slot=0 id_task=2570 n_ctx=4096 n_past=445 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840699
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795840699 remote_addr="127.0.0.1" remote_port=36690 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840699 id_slot=0 id_task=2827
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840699 id_slot=0 id_task=2827 p0=0
+INFO [           print_timings] prompt eval time     =    3651.58 ms /   259 tokens (   14.10 ms per token,    70.93 tokens per second) | tid="535900505336" timestamp=1795840712 id_slot=0 id_task=2827 t_prompt_processing=3651.579 n_prompt_tokens_processed=259 t_token=14.098760617760618 n_tokens_second=70.92822036713433
+INFO [           print_timings] generation eval time =    8439.12 ms /   256 runs   (   32.97 ms per token,    30.33 tokens per second) | tid="535900505336" timestamp=1795840712 id_slot=0 id_task=2827 t_token_generation=8439.123 n_decoded=256 t_token=32.96532421875 n_tokens_second=30.33490565311111
+INFO [           print_timings]           total time =   12090.70 ms | tid="535900505336" timestamp=1795840712 id_slot=0 id_task=2827 t_prompt_processing=3651.579 t_token_generation=8439.123 t_total=12090.702
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840712 id_slot=0 id_task=2827 n_ctx=4096 n_past=514 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840712
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795840712 remote_addr="127.0.0.1" remote_port=57944 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840712 id_slot=0 id_task=3084
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840712 id_slot=0 id_task=3084 p0=0
+INFO [           print_timings] prompt eval time     =    2746.70 ms /   208 tokens (   13.21 ms per token,    75.73 tokens per second) | tid="535900505336" timestamp=1795840722 id_slot=0 id_task=3084 t_prompt_processing=2746.702 n_prompt_tokens_processed=208 t_token=13.205298076923079 n_tokens_second=75.7271811794654
+INFO [           print_timings] generation eval time =    8126.73 ms /   256 runs   (   31.75 ms per token,    31.50 tokens per second) | tid="535900505336" timestamp=1795840722 id_slot=0 id_task=3084 t_token_generation=8126.735 n_decoded=256 t_token=31.74505859375 n_tokens_second=31.50096563995258
+INFO [           print_timings]           total time =   10873.44 ms | tid="535900505336" timestamp=1795840722 id_slot=0 id_task=3084 t_prompt_processing=2746.702 t_token_generation=8126.735 t_total=10873.437
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840722 id_slot=0 id_task=3084 n_ctx=4096 n_past=463 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840722
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795840722 remote_addr="127.0.0.1" remote_port=43026 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840722 id_slot=0 id_task=3341
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840722 id_slot=0 id_task=3341 p0=0
+INFO [           print_timings] prompt eval time     =    2173.94 ms /   162 tokens (   13.42 ms per token,    74.52 tokens per second) | tid="535900505336" timestamp=1795840728 id_slot=0 id_task=3341 t_prompt_processing=2173.938 n_prompt_tokens_processed=162 t_token=13.419370370370372 n_tokens_second=74.5191445202209
+INFO [           print_timings] generation eval time =    3891.60 ms /   130 runs   (   29.94 ms per token,    33.41 tokens per second) | tid="535900505336" timestamp=1795840728 id_slot=0 id_task=3341 t_token_generation=3891.601 n_decoded=130 t_token=29.935392307692307 n_tokens_second=33.40527459007231
+INFO [           print_timings]           total time =    6065.54 ms | tid="535900505336" timestamp=1795840728 id_slot=0 id_task=3341 t_prompt_processing=2173.938 t_token_generation=3891.601 t_total=6065.539000000001
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840728 id_slot=0 id_task=3341 n_ctx=4096 n_past=291 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840728
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795840728 remote_addr="127.0.0.1" remote_port=39070 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840728 id_slot=0 id_task=3472
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840728 id_slot=0 id_task=3472 p0=0
+INFO [           print_timings] prompt eval time     =    2333.10 ms /   173 tokens (   13.49 ms per token,    74.15 tokens per second) | tid="535900505336" timestamp=1795840739 id_slot=0 id_task=3472 t_prompt_processing=2333.096 n_prompt_tokens_processed=173 t_token=13.486104046242774 n_tokens_second=74.15039929775715
+INFO [           print_timings] generation eval time =    7945.52 ms /   256 runs   (   31.04 ms per token,    32.22 tokens per second) | tid="535900505336" timestamp=1795840739 id_slot=0 id_task=3472 t_token_generation=7945.521 n_decoded=256 t_token=31.03719140625 n_tokens_second=32.21941015573428
+INFO [           print_timings]           total time =   10278.62 ms | tid="535900505336" timestamp=1795840739 id_slot=0 id_task=3472 t_prompt_processing=2333.096 t_token_generation=7945.521 t_total=10278.617
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840739 id_slot=0 id_task=3472 n_ctx=4096 n_past=428 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840739
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795840739 remote_addr="127.0.0.1" remote_port=41546 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840739 id_slot=0 id_task=3729
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840739 id_slot=0 id_task=3729 p0=0
+INFO [           print_timings] prompt eval time     =    1918.08 ms /   154 tokens (   12.46 ms per token,    80.29 tokens per second) | tid="535900505336" timestamp=1795840749 id_slot=0 id_task=3729 t_prompt_processing=1918.084 n_prompt_tokens_processed=154 t_token=12.45509090909091 n_tokens_second=80.28845452024
+INFO [           print_timings] generation eval time =    7962.70 ms /   256 runs   (   31.10 ms per token,    32.15 tokens per second) | tid="535900505336" timestamp=1795840749 id_slot=0 id_task=3729 t_token_generation=7962.696 n_decoded=256 t_token=31.10428125 n_tokens_second=32.14991505389632
+INFO [           print_timings]           total time =    9880.78 ms | tid="535900505336" timestamp=1795840749 id_slot=0 id_task=3729 t_prompt_processing=1918.084 t_token_generation=7962.696 t_total=9880.78
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840749 id_slot=0 id_task=3729 n_ctx=4096 n_past=409 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840749
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795840749 remote_addr="127.0.0.1" remote_port=58062 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840749 id_slot=0 id_task=3986
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840749 id_slot=0 id_task=3986 p0=0
+INFO [           print_timings] prompt eval time     =    3145.67 ms /   227 tokens (   13.86 ms per token,    72.16 tokens per second) | tid="535900505336" timestamp=1795840760 id_slot=0 id_task=3986 t_prompt_processing=3145.673 n_prompt_tokens_processed=227 t_token=13.857590308370042 n_tokens_second=72.16261830139369
+INFO [           print_timings] generation eval time =    8265.42 ms /   256 runs   (   32.29 ms per token,    30.97 tokens per second) | tid="535900505336" timestamp=1795840760 id_slot=0 id_task=3986 t_token_generation=8265.421 n_decoded=256 t_token=32.28680078125 n_tokens_second=30.972409027924893
+INFO [           print_timings]           total time =   11411.09 ms | tid="535900505336" timestamp=1795840760 id_slot=0 id_task=3986 t_prompt_processing=3145.673 t_token_generation=8265.421 t_total=11411.094000000001
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840760 id_slot=0 id_task=3986 n_ctx=4096 n_past=482 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840760
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795840760 remote_addr="127.0.0.1" remote_port=46756 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840760 id_slot=0 id_task=4243
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840760 id_slot=0 id_task=4243 p0=0
+INFO [           print_timings] prompt eval time     =    2530.61 ms /   187 tokens (   13.53 ms per token,    73.90 tokens per second) | tid="535900505336" timestamp=1795840771 id_slot=0 id_task=4243 t_prompt_processing=2530.61 n_prompt_tokens_processed=187 t_token=13.532673796791444 n_tokens_second=73.89522684253994
+INFO [           print_timings] generation eval time =    8507.10 ms /   256 runs   (   33.23 ms per token,    30.09 tokens per second) | tid="535900505336" timestamp=1795840771 id_slot=0 id_task=4243 t_token_generation=8507.097 n_decoded=256 t_token=33.23084765625 n_tokens_second=30.092521573458022
+INFO [           print_timings]           total time =   11037.71 ms | tid="535900505336" timestamp=1795840771 id_slot=0 id_task=4243 t_prompt_processing=2530.61 t_token_generation=8507.097 t_total=11037.707
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840771 id_slot=0 id_task=4243 n_ctx=4096 n_past=442 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840771
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795840771 remote_addr="127.0.0.1" remote_port=45722 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840771 id_slot=0 id_task=4500
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840771 id_slot=0 id_task=4500 p0=0
+INFO [           print_timings] prompt eval time     =    3087.64 ms /   222 tokens (   13.91 ms per token,    71.90 tokens per second) | tid="535900505336" timestamp=1795840783 id_slot=0 id_task=4500 t_prompt_processing=3087.641 n_prompt_tokens_processed=222 t_token=13.908292792792793 n_tokens_second=71.89955049826064
+INFO [           print_timings] generation eval time =    8784.84 ms /   256 runs   (   34.32 ms per token,    29.14 tokens per second) | tid="535900505336" timestamp=1795840783 id_slot=0 id_task=4500 t_token_generation=8784.841 n_decoded=256 t_token=34.31578515625 n_tokens_second=29.141107960861213
+INFO [           print_timings]           total time =   11872.48 ms | tid="535900505336" timestamp=1795840783 id_slot=0 id_task=4500 t_prompt_processing=3087.641 t_token_generation=8784.841 t_total=11872.482
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840783 id_slot=0 id_task=4500 n_ctx=4096 n_past=477 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840783
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795840783 remote_addr="127.0.0.1" remote_port=44348 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840783 id_slot=0 id_task=4757
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840783 id_slot=0 id_task=4757 p0=0
+INFO [           print_timings] prompt eval time     =    2104.63 ms /   157 tokens (   13.41 ms per token,    74.60 tokens per second) | tid="535900505336" timestamp=1795840793 id_slot=0 id_task=4757 t_prompt_processing=2104.632 n_prompt_tokens_processed=157 t_token=13.405299363057326 n_tokens_second=74.59736428981408
+INFO [           print_timings] generation eval time =    8331.74 ms /   256 runs   (   32.55 ms per token,    30.73 tokens per second) | tid="535900505336" timestamp=1795840793 id_slot=0 id_task=4757 t_token_generation=8331.736 n_decoded=256 t_token=32.54584375 n_tokens_second=30.72588953850674
+INFO [           print_timings]           total time =   10436.37 ms | tid="535900505336" timestamp=1795840793 id_slot=0 id_task=4757 t_prompt_processing=2104.632 t_token_generation=8331.736 t_total=10436.368
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840793 id_slot=0 id_task=4757 n_ctx=4096 n_past=412 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840793
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795840793 remote_addr="127.0.0.1" remote_port=53304 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840793 id_slot=0 id_task=5014
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840793 id_slot=0 id_task=5014 p0=0
+INFO [           print_timings] prompt eval time     =    1930.97 ms /   147 tokens (   13.14 ms per token,    76.13 tokens per second) | tid="535900505336" timestamp=1795840804 id_slot=0 id_task=5014 t_prompt_processing=1930.966 n_prompt_tokens_processed=147 t_token=13.1358231292517 n_tokens_second=76.12769981449699
+INFO [           print_timings] generation eval time =    8162.41 ms /   256 runs   (   31.88 ms per token,    31.36 tokens per second) | tid="535900505336" timestamp=1795840804 id_slot=0 id_task=5014 t_token_generation=8162.408 n_decoded=256 t_token=31.88440625 n_tokens_second=31.36329377311205
+INFO [           print_timings]           total time =   10093.37 ms | tid="535900505336" timestamp=1795840804 id_slot=0 id_task=5014 t_prompt_processing=1930.966 t_token_generation=8162.408 t_total=10093.374
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840804 id_slot=0 id_task=5014 n_ctx=4096 n_past=402 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840804
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795840804 remote_addr="127.0.0.1" remote_port=42144 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840804 id_slot=0 id_task=5271
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840804 id_slot=0 id_task=5271 p0=0
+INFO [           print_timings] prompt eval time     =    2658.74 ms /   195 tokens (   13.63 ms per token,    73.34 tokens per second) | tid="535900505336" timestamp=1795840815 id_slot=0 id_task=5271 t_prompt_processing=2658.735 n_prompt_tokens_processed=195 t_token=13.634538461538462 n_tokens_second=73.34315003187605
+INFO [           print_timings] generation eval time =    8616.26 ms /   256 runs   (   33.66 ms per token,    29.71 tokens per second) | tid="535900505336" timestamp=1795840815 id_slot=0 id_task=5271 t_token_generation=8616.258 n_decoded=256 t_token=33.6572578125 n_tokens_second=29.71127373391094
+INFO [           print_timings]           total time =   11274.99 ms | tid="535900505336" timestamp=1795840815 id_slot=0 id_task=5271 t_prompt_processing=2658.735 t_token_generation=8616.258 t_total=11274.993
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840815 id_slot=0 id_task=5271 n_ctx=4096 n_past=450 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840815
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795840815 remote_addr="127.0.0.1" remote_port=52142 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840815 id_slot=0 id_task=5528
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840815 id_slot=0 id_task=5528 p0=0
+INFO [           print_timings] prompt eval time     =    2615.95 ms /   193 tokens (   13.55 ms per token,    73.78 tokens per second) | tid="535900505336" timestamp=1795840825 id_slot=0 id_task=5528 t_prompt_processing=2615.95 n_prompt_tokens_processed=193 t_token=13.554145077720205 n_tokens_second=73.77816854297674
+INFO [           print_timings] generation eval time =    7969.49 ms /   244 runs   (   32.66 ms per token,    30.62 tokens per second) | tid="535900505336" timestamp=1795840825 id_slot=0 id_task=5528 t_token_generation=7969.487 n_decoded=244 t_token=32.66183196721312 n_tokens_second=30.616776211567945
+INFO [           print_timings]           total time =   10585.44 ms | tid="535900505336" timestamp=1795840825 id_slot=0 id_task=5528 t_prompt_processing=2615.95 t_token_generation=7969.487 t_total=10585.437
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840825 id_slot=0 id_task=5528 n_ctx=4096 n_past=436 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840825
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795840825 remote_addr="127.0.0.1" remote_port=59748 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840825 id_slot=0 id_task=5773
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840825 id_slot=0 id_task=5773 p0=0
+INFO [           print_timings] prompt eval time     =    3201.23 ms /   219 tokens (   14.62 ms per token,    68.41 tokens per second) | tid="535900505336" timestamp=1795840837 id_slot=0 id_task=5773 t_prompt_processing=3201.233 n_prompt_tokens_processed=219 t_token=14.617502283105024 n_tokens_second=68.41114033249063
+INFO [           print_timings] generation eval time =    8542.83 ms /   256 runs   (   33.37 ms per token,    29.97 tokens per second) | tid="535900505336" timestamp=1795840837 id_slot=0 id_task=5773 t_token_generation=8542.825 n_decoded=256 t_token=33.37041015625 n_tokens_second=29.966667934787377
+INFO [           print_timings]           total time =   11744.06 ms | tid="535900505336" timestamp=1795840837 id_slot=0 id_task=5773 t_prompt_processing=3201.233 t_token_generation=8542.825 t_total=11744.058
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840837 id_slot=0 id_task=5773 n_ctx=4096 n_past=474 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840837
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795840837 remote_addr="127.0.0.1" remote_port=58160 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840837 id_slot=0 id_task=6030
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840837 id_slot=0 id_task=6030 p0=0
+INFO [           print_timings] prompt eval time     =    3292.80 ms /   240 tokens (   13.72 ms per token,    72.89 tokens per second) | tid="535900505336" timestamp=1795840850 id_slot=0 id_task=6030 t_prompt_processing=3292.795 n_prompt_tokens_processed=240 t_token=13.719979166666667 n_tokens_second=72.88640805151854
+INFO [           print_timings] generation eval time =    9171.90 ms /   256 runs   (   35.83 ms per token,    27.91 tokens per second) | tid="535900505336" timestamp=1795840850 id_slot=0 id_task=6030 t_token_generation=9171.901 n_decoded=256 t_token=35.82773828125 n_tokens_second=27.911334847595935
+INFO [           print_timings]           total time =   12464.70 ms | tid="535900505336" timestamp=1795840850 id_slot=0 id_task=6030 t_prompt_processing=3292.795 t_token_generation=9171.901 t_total=12464.696
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840850 id_slot=0 id_task=6030 n_ctx=4096 n_past=495 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840850
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795840850 remote_addr="127.0.0.1" remote_port=46982 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840850 id_slot=0 id_task=6287
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840850 id_slot=0 id_task=6287 p0=0
+INFO [           print_timings] prompt eval time     =    2353.58 ms /   165 tokens (   14.26 ms per token,    70.11 tokens per second) | tid="535900505336" timestamp=1795840860 id_slot=0 id_task=6287 t_prompt_processing=2353.581 n_prompt_tokens_processed=165 t_token=14.264127272727274 n_tokens_second=70.10593644323266
+INFO [           print_timings] generation eval time =    8182.52 ms /   256 runs   (   31.96 ms per token,    31.29 tokens per second) | tid="535900505336" timestamp=1795840860 id_slot=0 id_task=6287 t_token_generation=8182.519 n_decoded=256 t_token=31.96296484375 n_tokens_second=31.286209051271374
+INFO [           print_timings]           total time =   10536.10 ms | tid="535900505336" timestamp=1795840860 id_slot=0 id_task=6287 t_prompt_processing=2353.581 t_token_generation=8182.519 t_total=10536.1
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840860 id_slot=0 id_task=6287 n_ctx=4096 n_past=420 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840860
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795840860 remote_addr="127.0.0.1" remote_port=56868 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840860 id_slot=0 id_task=6544
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840860 id_slot=0 id_task=6544 p0=0
+INFO [           print_timings] prompt eval time     =    3817.10 ms /   268 tokens (   14.24 ms per token,    70.21 tokens per second) | tid="535900505336" timestamp=1795840873 id_slot=0 id_task=6544 t_prompt_processing=3817.096 n_prompt_tokens_processed=268 t_token=14.242895522388059 n_tokens_second=70.21044270303918
+INFO [           print_timings] generation eval time =    9110.25 ms /   256 runs   (   35.59 ms per token,    28.10 tokens per second) | tid="535900505336" timestamp=1795840873 id_slot=0 id_task=6544 t_token_generation=9110.252 n_decoded=256 t_token=35.586921875 n_tokens_second=28.10021061985991
+INFO [           print_timings]           total time =   12927.35 ms | tid="535900505336" timestamp=1795840873 id_slot=0 id_task=6544 t_prompt_processing=3817.096 t_token_generation=9110.252 t_total=12927.348
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840873 id_slot=0 id_task=6544 n_ctx=4096 n_past=523 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840873
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795840873 remote_addr="127.0.0.1" remote_port=57272 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840873 id_slot=0 id_task=6801
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840873 id_slot=0 id_task=6801 p0=0
+INFO [           print_timings] prompt eval time     =    3120.21 ms /   231 tokens (   13.51 ms per token,    74.03 tokens per second) | tid="535900505336" timestamp=1795840885 id_slot=0 id_task=6801 t_prompt_processing=3120.207 n_prompt_tokens_processed=231 t_token=13.50738961038961 n_tokens_second=74.03354969718356
+INFO [           print_timings] generation eval time =    8698.97 ms /   256 runs   (   33.98 ms per token,    29.43 tokens per second) | tid="535900505336" timestamp=1795840885 id_slot=0 id_task=6801 t_token_generation=8698.966 n_decoded=256 t_token=33.9803359375 n_tokens_second=29.42878498433032
+INFO [           print_timings]           total time =   11819.17 ms | tid="535900505336" timestamp=1795840885 id_slot=0 id_task=6801 t_prompt_processing=3120.207 t_token_generation=8698.966 t_total=11819.173
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840885 id_slot=0 id_task=6801 n_ctx=4096 n_past=486 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840885
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795840885 remote_addr="127.0.0.1" remote_port=51738 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840885 id_slot=0 id_task=7058
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840885 id_slot=0 id_task=7058 p0=0
+INFO [           print_timings] prompt eval time     =    2428.68 ms /   170 tokens (   14.29 ms per token,    70.00 tokens per second) | tid="535900505336" timestamp=1795840896 id_slot=0 id_task=7058 t_prompt_processing=2428.677 n_prompt_tokens_processed=170 t_token=14.286335294117649 n_tokens_second=69.99695719109621
+INFO [           print_timings] generation eval time =    8164.37 ms /   256 runs   (   31.89 ms per token,    31.36 tokens per second) | tid="535900505336" timestamp=1795840896 id_slot=0 id_task=7058 t_token_generation=8164.369 n_decoded=256 t_token=31.89206640625 n_tokens_second=31.3557606227744
+INFO [           print_timings]           total time =   10593.05 ms | tid="535900505336" timestamp=1795840896 id_slot=0 id_task=7058 t_prompt_processing=2428.677 t_token_generation=8164.369 t_total=10593.046
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840896 id_slot=0 id_task=7058 n_ctx=4096 n_past=425 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840896
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795840896 remote_addr="127.0.0.1" remote_port=41096 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840896 id_slot=0 id_task=7315
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840896 id_slot=0 id_task=7315 p0=0
+INFO [           print_timings] prompt eval time     =    4004.84 ms /   266 tokens (   15.06 ms per token,    66.42 tokens per second) | tid="535900505336" timestamp=1795840908 id_slot=0 id_task=7315 t_prompt_processing=4004.837 n_prompt_tokens_processed=266 t_token=15.055778195488722 n_tokens_second=66.41968199954205
+INFO [           print_timings] generation eval time =    8870.31 ms /   256 runs   (   34.65 ms per token,    28.86 tokens per second) | tid="535900505336" timestamp=1795840908 id_slot=0 id_task=7315 t_token_generation=8870.31 n_decoded=256 t_token=34.6496484375 n_tokens_second=28.8603216798511
+INFO [           print_timings]           total time =   12875.15 ms | tid="535900505336" timestamp=1795840908 id_slot=0 id_task=7315 t_prompt_processing=4004.837 t_token_generation=8870.31 t_total=12875.146999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840908 id_slot=0 id_task=7315 n_ctx=4096 n_past=521 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840908
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795840908 remote_addr="127.0.0.1" remote_port=60028 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840908 id_slot=0 id_task=7572
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840908 id_slot=0 id_task=7572 p0=0
+INFO [           print_timings] prompt eval time     =    2391.57 ms /   171 tokens (   13.99 ms per token,    71.50 tokens per second) | tid="535900505336" timestamp=1795840919 id_slot=0 id_task=7572 t_prompt_processing=2391.569 n_prompt_tokens_processed=171 t_token=13.985783625730994 n_tokens_second=71.50117767875399
+INFO [           print_timings] generation eval time =    8541.37 ms /   256 runs   (   33.36 ms per token,    29.97 tokens per second) | tid="535900505336" timestamp=1795840919 id_slot=0 id_task=7572 t_token_generation=8541.371 n_decoded=256 t_token=33.36473046875 n_tokens_second=29.971769169141584
+INFO [           print_timings]           total time =   10932.94 ms | tid="535900505336" timestamp=1795840919 id_slot=0 id_task=7572 t_prompt_processing=2391.569 t_token_generation=8541.371 t_total=10932.939999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840919 id_slot=0 id_task=7572 n_ctx=4096 n_past=426 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840919
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795840919 remote_addr="127.0.0.1" remote_port=43104 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840919 id_slot=0 id_task=7829
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840919 id_slot=0 id_task=7829 p0=0
+INFO [           print_timings] prompt eval time     =    3180.60 ms /   243 tokens (   13.09 ms per token,    76.40 tokens per second) | tid="535900505336" timestamp=1795840931 id_slot=0 id_task=7829 t_prompt_processing=3180.601 n_prompt_tokens_processed=243 t_token=13.088893004115226 n_tokens_second=76.4006550963167
+INFO [           print_timings] generation eval time =    8958.58 ms /   256 runs   (   34.99 ms per token,    28.58 tokens per second) | tid="535900505336" timestamp=1795840931 id_slot=0 id_task=7829 t_token_generation=8958.58 n_decoded=256 t_token=34.994453125 n_tokens_second=28.575957350383653
+INFO [           print_timings]           total time =   12139.18 ms | tid="535900505336" timestamp=1795840931 id_slot=0 id_task=7829 t_prompt_processing=3180.601 t_token_generation=8958.58 t_total=12139.181
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840931 id_slot=0 id_task=7829 n_ctx=4096 n_past=498 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840931
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795840931 remote_addr="127.0.0.1" remote_port=48166 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840931 id_slot=0 id_task=8086
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840931 id_slot=0 id_task=8086 p0=0
+INFO [           print_timings] prompt eval time     =    2701.57 ms /   211 tokens (   12.80 ms per token,    78.10 tokens per second) | tid="535900505336" timestamp=1795840943 id_slot=0 id_task=8086 t_prompt_processing=2701.567 n_prompt_tokens_processed=211 t_token=12.803635071090048 n_tokens_second=78.10281958581815
+INFO [           print_timings] generation eval time =    8740.94 ms /   256 runs   (   34.14 ms per token,    29.29 tokens per second) | tid="535900505336" timestamp=1795840943 id_slot=0 id_task=8086 t_token_generation=8740.945 n_decoded=256 t_token=34.14431640625 n_tokens_second=29.28745118519794
+INFO [           print_timings]           total time =   11442.51 ms | tid="535900505336" timestamp=1795840943 id_slot=0 id_task=8086 t_prompt_processing=2701.567 t_token_generation=8740.945 t_total=11442.511999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840943 id_slot=0 id_task=8086 n_ctx=4096 n_past=466 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840943
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795840943 remote_addr="127.0.0.1" remote_port=39208 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840943 id_slot=0 id_task=8343
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840943 id_slot=0 id_task=8343 p0=0
+INFO [           print_timings] prompt eval time     =    3276.21 ms /   230 tokens (   14.24 ms per token,    70.20 tokens per second) | tid="535900505336" timestamp=1795840955 id_slot=0 id_task=8343 t_prompt_processing=3276.21 n_prompt_tokens_processed=230 t_token=14.244391304347825 n_tokens_second=70.20307001077464
+INFO [           print_timings] generation eval time =    8737.91 ms /   256 runs   (   34.13 ms per token,    29.30 tokens per second) | tid="535900505336" timestamp=1795840955 id_slot=0 id_task=8343 t_token_generation=8737.905 n_decoded=256 t_token=34.13244140625 n_tokens_second=29.29764056716112
+INFO [           print_timings]           total time =   12014.12 ms | tid="535900505336" timestamp=1795840955 id_slot=0 id_task=8343 t_prompt_processing=3276.21 t_token_generation=8737.905 t_total=12014.115000000002
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840955 id_slot=0 id_task=8343 n_ctx=4096 n_past=485 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840955
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795840955 remote_addr="127.0.0.1" remote_port=39110 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840955 id_slot=0 id_task=8600
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840955 id_slot=0 id_task=8600 p0=0
+INFO [           print_timings] prompt eval time     =    2573.70 ms /   179 tokens (   14.38 ms per token,    69.55 tokens per second) | tid="535900505336" timestamp=1795840966 id_slot=0 id_task=8600 t_prompt_processing=2573.695 n_prompt_tokens_processed=179 t_token=14.378184357541901 n_tokens_second=69.54981068075276
+INFO [           print_timings] generation eval time =    8301.69 ms /   256 runs   (   32.43 ms per token,    30.84 tokens per second) | tid="535900505336" timestamp=1795840966 id_slot=0 id_task=8600 t_token_generation=8301.695 n_decoded=256 t_token=32.42849609375 n_tokens_second=30.837076042904492
+INFO [           print_timings]           total time =   10875.39 ms | tid="535900505336" timestamp=1795840966 id_slot=0 id_task=8600 t_prompt_processing=2573.695 t_token_generation=8301.695 t_total=10875.39
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840966 id_slot=0 id_task=8600 n_ctx=4096 n_past=434 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840966
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795840966 remote_addr="127.0.0.1" remote_port=47408 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840966 id_slot=0 id_task=8857
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840966 id_slot=0 id_task=8857 p0=0
+INFO [           print_timings] prompt eval time     =    2680.37 ms /   197 tokens (   13.61 ms per token,    73.50 tokens per second) | tid="535900505336" timestamp=1795840977 id_slot=0 id_task=8857 t_prompt_processing=2680.374 n_prompt_tokens_processed=197 t_token=13.605959390862942 n_tokens_second=73.4972059869257
+INFO [           print_timings] generation eval time =    8696.64 ms /   256 runs   (   33.97 ms per token,    29.44 tokens per second) | tid="535900505336" timestamp=1795840977 id_slot=0 id_task=8857 t_token_generation=8696.639 n_decoded=256 t_token=33.97124609375 n_tokens_second=29.436659380710182
+INFO [           print_timings]           total time =   11377.01 ms | tid="535900505336" timestamp=1795840977 id_slot=0 id_task=8857 t_prompt_processing=2680.374 t_token_generation=8696.639 t_total=11377.012999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840977 id_slot=0 id_task=8857 n_ctx=4096 n_past=452 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840977
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795840977 remote_addr="127.0.0.1" remote_port=46970 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840977 id_slot=0 id_task=9114
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840977 id_slot=0 id_task=9114 p0=0
+INFO [           print_timings] prompt eval time     =    2678.60 ms /   189 tokens (   14.17 ms per token,    70.56 tokens per second) | tid="535900505336" timestamp=1795840988 id_slot=0 id_task=9114 t_prompt_processing=2678.599 n_prompt_tokens_processed=189 t_token=14.172481481481482 n_tokens_second=70.55927370987595
+INFO [           print_timings] generation eval time =    8216.43 ms /   256 runs   (   32.10 ms per token,    31.16 tokens per second) | tid="535900505336" timestamp=1795840988 id_slot=0 id_task=9114 t_token_generation=8216.429 n_decoded=256 t_token=32.09542578125 n_tokens_second=31.157087829761565
+INFO [           print_timings]           total time =   10895.03 ms | tid="535900505336" timestamp=1795840988 id_slot=0 id_task=9114 t_prompt_processing=2678.599 t_token_generation=8216.429 t_total=10895.028
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840988 id_slot=0 id_task=9114 n_ctx=4096 n_past=444 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840988
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795840988 remote_addr="127.0.0.1" remote_port=47470 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840988 id_slot=0 id_task=9371
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840988 id_slot=0 id_task=9371 p0=0
+INFO [           print_timings] prompt eval time     =    2538.27 ms /   178 tokens (   14.26 ms per token,    70.13 tokens per second) | tid="535900505336" timestamp=1795840999 id_slot=0 id_task=9371 t_prompt_processing=2538.27 n_prompt_tokens_processed=178 t_token=14.259943820224718 n_tokens_second=70.12650348465688
+INFO [           print_timings] generation eval time =    8276.12 ms /   256 runs   (   32.33 ms per token,    30.93 tokens per second) | tid="535900505336" timestamp=1795840999 id_slot=0 id_task=9371 t_token_generation=8276.124 n_decoded=256 t_token=32.328609375 n_tokens_second=30.93235432431897
+INFO [           print_timings]           total time =   10814.39 ms | tid="535900505336" timestamp=1795840999 id_slot=0 id_task=9371 t_prompt_processing=2538.27 t_token_generation=8276.124 t_total=10814.394
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795840999 id_slot=0 id_task=9371 n_ctx=4096 n_past=433 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795840999
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795840999 remote_addr="127.0.0.1" remote_port=47240 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795840999 id_slot=0 id_task=9628
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795840999 id_slot=0 id_task=9628 p0=0
+INFO [           print_timings] prompt eval time     =    2827.39 ms /   208 tokens (   13.59 ms per token,    73.57 tokens per second) | tid="535900505336" timestamp=1795841011 id_slot=0 id_task=9628 t_prompt_processing=2827.39 n_prompt_tokens_processed=208 t_token=13.593221153846153 n_tokens_second=73.56608037801648
+INFO [           print_timings] generation eval time =    8736.82 ms /   256 runs   (   34.13 ms per token,    29.30 tokens per second) | tid="535900505336" timestamp=1795841011 id_slot=0 id_task=9628 t_token_generation=8736.82 n_decoded=256 t_token=34.128203125 n_tokens_second=29.30127895504314
+INFO [           print_timings]           total time =   11564.21 ms | tid="535900505336" timestamp=1795841011 id_slot=0 id_task=9628 t_prompt_processing=2827.39 t_token_generation=8736.82 t_total=11564.21
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841011 id_slot=0 id_task=9628 n_ctx=4096 n_past=463 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841011
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795841011 remote_addr="127.0.0.1" remote_port=33096 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841011 id_slot=0 id_task=9885
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841011 id_slot=0 id_task=9885 p0=0
+INFO [           print_timings] prompt eval time     =    3074.05 ms /   222 tokens (   13.85 ms per token,    72.22 tokens per second) | tid="535900505336" timestamp=1795841022 id_slot=0 id_task=9885 t_prompt_processing=3074.049 n_prompt_tokens_processed=222 t_token=13.847067567567567 n_tokens_second=72.21745652069957
+INFO [           print_timings] generation eval time =    8767.69 ms /   256 runs   (   34.25 ms per token,    29.20 tokens per second) | tid="535900505336" timestamp=1795841022 id_slot=0 id_task=9885 t_token_generation=8767.693 n_decoded=256 t_token=34.24880078125 n_tokens_second=29.198102625171757
+INFO [           print_timings]           total time =   11841.74 ms | tid="535900505336" timestamp=1795841022 id_slot=0 id_task=9885 t_prompt_processing=3074.049 t_token_generation=8767.693 t_total=11841.741999999998
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841022 id_slot=0 id_task=9885 n_ctx=4096 n_past=477 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841022
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795841022 remote_addr="127.0.0.1" remote_port=49236 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841022 id_slot=0 id_task=10142
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841022 id_slot=0 id_task=10142 p0=0
+INFO [           print_timings] prompt eval time     =    3118.03 ms /   225 tokens (   13.86 ms per token,    72.16 tokens per second) | tid="535900505336" timestamp=1795841034 id_slot=0 id_task=10142 t_prompt_processing=3118.033 n_prompt_tokens_processed=225 t_token=13.857924444444444 n_tokens_second=72.16087834862556
+INFO [           print_timings] generation eval time =    8724.68 ms /   256 runs   (   34.08 ms per token,    29.34 tokens per second) | tid="535900505336" timestamp=1795841034 id_slot=0 id_task=10142 t_token_generation=8724.68 n_decoded=256 t_token=34.08078125 n_tokens_second=29.342050367463333
+INFO [           print_timings]           total time =   11842.71 ms | tid="535900505336" timestamp=1795841034 id_slot=0 id_task=10142 t_prompt_processing=3118.033 t_token_generation=8724.68 t_total=11842.713
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841034 id_slot=0 id_task=10142 n_ctx=4096 n_past=480 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841034
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795841034 remote_addr="127.0.0.1" remote_port=53664 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841034 id_slot=0 id_task=10399
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841034 id_slot=0 id_task=10399 p0=0
+INFO [           print_timings] prompt eval time     =    3779.45 ms /   266 tokens (   14.21 ms per token,    70.38 tokens per second) | tid="535900505336" timestamp=1795841047 id_slot=0 id_task=10399 t_prompt_processing=3779.449 n_prompt_tokens_processed=266 t_token=14.208454887218045 n_tokens_second=70.38062955737728
+INFO [           print_timings] generation eval time =    8885.52 ms /   256 runs   (   34.71 ms per token,    28.81 tokens per second) | tid="535900505336" timestamp=1795841047 id_slot=0 id_task=10399 t_token_generation=8885.522 n_decoded=256 t_token=34.7090703125 n_tokens_second=28.810912853516086
+INFO [           print_timings]           total time =   12664.97 ms | tid="535900505336" timestamp=1795841047 id_slot=0 id_task=10399 t_prompt_processing=3779.449 t_token_generation=8885.522 t_total=12664.971000000001
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841047 id_slot=0 id_task=10399 n_ctx=4096 n_past=521 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841047
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795841047 remote_addr="127.0.0.1" remote_port=48814 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841047 id_slot=0 id_task=10656
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841047 id_slot=0 id_task=10656 p0=0
+INFO [           print_timings] prompt eval time     =    2634.88 ms /   184 tokens (   14.32 ms per token,    69.83 tokens per second) | tid="535900505336" timestamp=1795841058 id_slot=0 id_task=10656 t_prompt_processing=2634.877 n_prompt_tokens_processed=184 t_token=14.319983695652173 n_tokens_second=69.8324817439296
+INFO [           print_timings] generation eval time =    8174.93 ms /   256 runs   (   31.93 ms per token,    31.32 tokens per second) | tid="535900505336" timestamp=1795841058 id_slot=0 id_task=10656 t_token_generation=8174.933 n_decoded=256 t_token=31.93333203125 n_tokens_second=31.31524136038791
+INFO [           print_timings]           total time =   10809.81 ms | tid="535900505336" timestamp=1795841058 id_slot=0 id_task=10656 t_prompt_processing=2634.877 t_token_generation=8174.933 t_total=10809.81
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841058 id_slot=0 id_task=10656 n_ctx=4096 n_past=439 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841058
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795841058 remote_addr="127.0.0.1" remote_port=50612 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841058 id_slot=0 id_task=10913
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841058 id_slot=0 id_task=10913 p0=0
+INFO [           print_timings] prompt eval time     =    2168.62 ms /   153 tokens (   14.17 ms per token,    70.55 tokens per second) | tid="535900505336" timestamp=1795841068 id_slot=0 id_task=10913 t_prompt_processing=2168.624 n_prompt_tokens_processed=153 t_token=14.174013071895423 n_tokens_second=70.55164934078016
+INFO [           print_timings] generation eval time =    8445.84 ms /   256 runs   (   32.99 ms per token,    30.31 tokens per second) | tid="535900505336" timestamp=1795841068 id_slot=0 id_task=10913 t_token_generation=8445.843 n_decoded=256 t_token=32.99157421875 n_tokens_second=30.310769451906694
+INFO [           print_timings]           total time =   10614.47 ms | tid="535900505336" timestamp=1795841068 id_slot=0 id_task=10913 t_prompt_processing=2168.624 t_token_generation=8445.843 t_total=10614.467
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841068 id_slot=0 id_task=10913 n_ctx=4096 n_past=408 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841068
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795841068 remote_addr="127.0.0.1" remote_port=53820 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841068 id_slot=0 id_task=11170
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841068 id_slot=0 id_task=11170 p0=0
+INFO [           print_timings] prompt eval time     =    3086.24 ms /   220 tokens (   14.03 ms per token,    71.28 tokens per second) | tid="535900505336" timestamp=1795841080 id_slot=0 id_task=11170 t_prompt_processing=3086.244 n_prompt_tokens_processed=220 t_token=14.028381818181819 n_tokens_second=71.28405919946705
+INFO [           print_timings] generation eval time =    8764.73 ms /   256 runs   (   34.24 ms per token,    29.21 tokens per second) | tid="535900505336" timestamp=1795841080 id_slot=0 id_task=11170 t_token_generation=8764.729 n_decoded=256 t_token=34.23722265625 n_tokens_second=29.207976652786414
+INFO [           print_timings]           total time =   11850.97 ms | tid="535900505336" timestamp=1795841080 id_slot=0 id_task=11170 t_prompt_processing=3086.244 t_token_generation=8764.729 t_total=11850.973
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841080 id_slot=0 id_task=11170 n_ctx=4096 n_past=475 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841080
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795841080 remote_addr="127.0.0.1" remote_port=49984 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841080 id_slot=0 id_task=11427
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841080 id_slot=0 id_task=11427 p0=0
+INFO [           print_timings] prompt eval time     =    2404.50 ms /   189 tokens (   12.72 ms per token,    78.60 tokens per second) | tid="535900505336" timestamp=1795841091 id_slot=0 id_task=11427 t_prompt_processing=2404.496 n_prompt_tokens_processed=189 t_token=12.722201058201058 n_tokens_second=78.60275084674709
+INFO [           print_timings] generation eval time =    8711.12 ms /   256 runs   (   34.03 ms per token,    29.39 tokens per second) | tid="535900505336" timestamp=1795841091 id_slot=0 id_task=11427 t_token_generation=8711.12 n_decoded=256 t_token=34.0278125 n_tokens_second=29.38772511456621
+INFO [           print_timings]           total time =   11115.62 ms | tid="535900505336" timestamp=1795841091 id_slot=0 id_task=11427 t_prompt_processing=2404.496 t_token_generation=8711.12 t_total=11115.616000000002
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841091 id_slot=0 id_task=11427 n_ctx=4096 n_past=444 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841091
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795841091 remote_addr="127.0.0.1" remote_port=58468 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841091 id_slot=0 id_task=11684
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841091 id_slot=0 id_task=11684 p0=0
+INFO [           print_timings] prompt eval time     =    2542.84 ms /   186 tokens (   13.67 ms per token,    73.15 tokens per second) | tid="535900505336" timestamp=1795841102 id_slot=0 id_task=11684 t_prompt_processing=2542.844 n_prompt_tokens_processed=186 t_token=13.671204301075269 n_tokens_second=73.14644547601031
+INFO [           print_timings] generation eval time =    8462.55 ms /   256 runs   (   33.06 ms per token,    30.25 tokens per second) | tid="535900505336" timestamp=1795841102 id_slot=0 id_task=11684 t_token_generation=8462.549 n_decoded=256 t_token=33.05683203125 n_tokens_second=30.250932668159436
+INFO [           print_timings]           total time =   11005.39 ms | tid="535900505336" timestamp=1795841102 id_slot=0 id_task=11684 t_prompt_processing=2542.844 t_token_generation=8462.549 t_total=11005.393
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841102 id_slot=0 id_task=11684 n_ctx=4096 n_past=441 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841102
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795841102 remote_addr="127.0.0.1" remote_port=55910 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841102 id_slot=0 id_task=11941
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841102 id_slot=0 id_task=11941 p0=0
+INFO [           print_timings] prompt eval time     =    2825.61 ms /   207 tokens (   13.65 ms per token,    73.26 tokens per second) | tid="535900505336" timestamp=1795841114 id_slot=0 id_task=11941 t_prompt_processing=2825.615 n_prompt_tokens_processed=207 t_token=13.650314009661834 n_tokens_second=73.25838799694934
+INFO [           print_timings] generation eval time =    8369.39 ms /   256 runs   (   32.69 ms per token,    30.59 tokens per second) | tid="535900505336" timestamp=1795841114 id_slot=0 id_task=11941 t_token_generation=8369.386 n_decoded=256 t_token=32.6929140625 n_tokens_second=30.587667960349776
+INFO [           print_timings]           total time =   11195.00 ms | tid="535900505336" timestamp=1795841114 id_slot=0 id_task=11941 t_prompt_processing=2825.615 t_token_generation=8369.386 t_total=11195.001
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841114 id_slot=0 id_task=11941 n_ctx=4096 n_past=462 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841114
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795841114 remote_addr="127.0.0.1" remote_port=45908 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841114 id_slot=0 id_task=12198
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841114 id_slot=0 id_task=12198 p0=0
+INFO [           print_timings] prompt eval time     =    2515.22 ms /   176 tokens (   14.29 ms per token,    69.97 tokens per second) | tid="535900505336" timestamp=1795841124 id_slot=0 id_task=12198 t_prompt_processing=2515.22 n_prompt_tokens_processed=176 t_token=14.291022727272725 n_tokens_second=69.97399829835959
+INFO [           print_timings] generation eval time =    8393.28 ms /   256 runs   (   32.79 ms per token,    30.50 tokens per second) | tid="535900505336" timestamp=1795841124 id_slot=0 id_task=12198 t_token_generation=8393.282 n_decoded=256 t_token=32.7862578125 n_tokens_second=30.50058368109162
+INFO [           print_timings]           total time =   10908.50 ms | tid="535900505336" timestamp=1795841124 id_slot=0 id_task=12198 t_prompt_processing=2515.22 t_token_generation=8393.282 t_total=10908.501999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841124 id_slot=0 id_task=12198 n_ctx=4096 n_past=431 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841124
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795841124 remote_addr="127.0.0.1" remote_port=36704 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841124 id_slot=0 id_task=12455
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841124 id_slot=0 id_task=12455 p0=0
+INFO [           print_timings] prompt eval time     =    2924.02 ms /   220 tokens (   13.29 ms per token,    75.24 tokens per second) | tid="535900505336" timestamp=1795841136 id_slot=0 id_task=12455 t_prompt_processing=2924.023 n_prompt_tokens_processed=220 t_token=13.291013636363637 n_tokens_second=75.23880626109985
+INFO [           print_timings] generation eval time =    8858.11 ms /   256 runs   (   34.60 ms per token,    28.90 tokens per second) | tid="535900505336" timestamp=1795841136 id_slot=0 id_task=12455 t_token_generation=8858.106 n_decoded=256 t_token=34.6019765625 n_tokens_second=28.90008315547364
+INFO [           print_timings]           total time =   11782.13 ms | tid="535900505336" timestamp=1795841136 id_slot=0 id_task=12455 t_prompt_processing=2924.023 t_token_generation=8858.106 t_total=11782.129
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841136 id_slot=0 id_task=12455 n_ctx=4096 n_past=475 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841136
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795841136 remote_addr="127.0.0.1" remote_port=41368 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841136 id_slot=0 id_task=12712
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841136 id_slot=0 id_task=12712 p0=0
+INFO [           print_timings] prompt eval time     =    2691.49 ms /   197 tokens (   13.66 ms per token,    73.19 tokens per second) | tid="535900505336" timestamp=1795841148 id_slot=0 id_task=12712 t_prompt_processing=2691.488 n_prompt_tokens_processed=197 t_token=13.662375634517765 n_tokens_second=73.19371292013935
+INFO [           print_timings] generation eval time =    8850.97 ms /   256 runs   (   34.57 ms per token,    28.92 tokens per second) | tid="535900505336" timestamp=1795841148 id_slot=0 id_task=12712 t_token_generation=8850.972 n_decoded=256 t_token=34.574109375 n_tokens_second=28.92337700311333
+INFO [           print_timings]           total time =   11542.46 ms | tid="535900505336" timestamp=1795841148 id_slot=0 id_task=12712 t_prompt_processing=2691.488 t_token_generation=8850.972 t_total=11542.46
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841148 id_slot=0 id_task=12712 n_ctx=4096 n_past=452 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841148
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795841148 remote_addr="127.0.0.1" remote_port=33520 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841148 id_slot=0 id_task=12969
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841148 id_slot=0 id_task=12969 p0=0
+INFO [           print_timings] prompt eval time     =    2877.06 ms /   222 tokens (   12.96 ms per token,    77.16 tokens per second) | tid="535900505336" timestamp=1795841159 id_slot=0 id_task=12969 t_prompt_processing=2877.064 n_prompt_tokens_processed=222 t_token=12.959747747747747 n_tokens_second=77.16199570117314
+INFO [           print_timings] generation eval time =    8658.17 ms /   256 runs   (   33.82 ms per token,    29.57 tokens per second) | tid="535900505336" timestamp=1795841159 id_slot=0 id_task=12969 t_token_generation=8658.175 n_decoded=256 t_token=33.82099609375 n_tokens_second=29.567431935713937
+INFO [           print_timings]           total time =   11535.24 ms | tid="535900505336" timestamp=1795841159 id_slot=0 id_task=12969 t_prompt_processing=2877.064 t_token_generation=8658.175 t_total=11535.239
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841159 id_slot=0 id_task=12969 n_ctx=4096 n_past=477 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841159
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795841159 remote_addr="127.0.0.1" remote_port=60648 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841159 id_slot=0 id_task=13226
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841159 id_slot=0 id_task=13226 p0=0
+INFO [           print_timings] prompt eval time     =    3101.24 ms /   214 tokens (   14.49 ms per token,    69.00 tokens per second) | tid="535900505336" timestamp=1795841171 id_slot=0 id_task=13226 t_prompt_processing=3101.24 n_prompt_tokens_processed=214 t_token=14.491775700934578 n_tokens_second=69.00465620203532
+INFO [           print_timings] generation eval time =    8596.46 ms /   256 runs   (   33.58 ms per token,    29.78 tokens per second) | tid="535900505336" timestamp=1795841171 id_slot=0 id_task=13226 t_token_generation=8596.464 n_decoded=256 t_token=33.5799375 n_tokens_second=29.77968615933249
+INFO [           print_timings]           total time =   11697.70 ms | tid="535900505336" timestamp=1795841171 id_slot=0 id_task=13226 t_prompt_processing=3101.24 t_token_generation=8596.464 t_total=11697.704
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841171 id_slot=0 id_task=13226 n_ctx=4096 n_past=469 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841171
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795841171 remote_addr="127.0.0.1" remote_port=45770 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841171 id_slot=0 id_task=13483
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841171 id_slot=0 id_task=13483 p0=0
+INFO [           print_timings] prompt eval time     =    2643.52 ms /   196 tokens (   13.49 ms per token,    74.14 tokens per second) | tid="535900505336" timestamp=1795841182 id_slot=0 id_task=13483 t_prompt_processing=2643.522 n_prompt_tokens_processed=196 t_token=13.487357142857142 n_tokens_second=74.14351005968552
+INFO [           print_timings] generation eval time =    8486.55 ms /   256 runs   (   33.15 ms per token,    30.17 tokens per second) | tid="535900505336" timestamp=1795841182 id_slot=0 id_task=13483 t_token_generation=8486.545 n_decoded=256 t_token=33.15056640625 n_tokens_second=30.165397108010385
+INFO [           print_timings]           total time =   11130.07 ms | tid="535900505336" timestamp=1795841182 id_slot=0 id_task=13483 t_prompt_processing=2643.522 t_token_generation=8486.545 t_total=11130.067
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841182 id_slot=0 id_task=13483 n_ctx=4096 n_past=451 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841182
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795841182 remote_addr="127.0.0.1" remote_port=33050 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841182 id_slot=0 id_task=13740
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841182 id_slot=0 id_task=13740 p0=0
+INFO [           print_timings] prompt eval time     =    3359.74 ms /   231 tokens (   14.54 ms per token,    68.76 tokens per second) | tid="535900505336" timestamp=1795841194 id_slot=0 id_task=13740 t_prompt_processing=3359.738 n_prompt_tokens_processed=231 t_token=14.544320346320346 n_tokens_second=68.75536128114753
+INFO [           print_timings] generation eval time =    8774.92 ms /   256 runs   (   34.28 ms per token,    29.17 tokens per second) | tid="535900505336" timestamp=1795841194 id_slot=0 id_task=13740 t_token_generation=8774.915 n_decoded=256 t_token=34.27701171875 n_tokens_second=29.174071771635393
+INFO [           print_timings]           total time =   12134.65 ms | tid="535900505336" timestamp=1795841194 id_slot=0 id_task=13740 t_prompt_processing=3359.738 t_token_generation=8774.915 t_total=12134.653
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841194 id_slot=0 id_task=13740 n_ctx=4096 n_past=486 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841194
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795841194 remote_addr="127.0.0.1" remote_port=43862 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841194 id_slot=0 id_task=13997
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841194 id_slot=0 id_task=13997 p0=0
+INFO [           print_timings] prompt eval time     =    2744.24 ms /   200 tokens (   13.72 ms per token,    72.88 tokens per second) | tid="535900505336" timestamp=1795841206 id_slot=0 id_task=13997 t_prompt_processing=2744.238 n_prompt_tokens_processed=200 t_token=13.72119 n_tokens_second=72.8799761536718
+INFO [           print_timings] generation eval time =    8653.91 ms /   256 runs   (   33.80 ms per token,    29.58 tokens per second) | tid="535900505336" timestamp=1795841206 id_slot=0 id_task=13997 t_token_generation=8653.914 n_decoded=256 t_token=33.8043515625 n_tokens_second=29.581990299418273
+INFO [           print_timings]           total time =   11398.15 ms | tid="535900505336" timestamp=1795841206 id_slot=0 id_task=13997 t_prompt_processing=2744.238 t_token_generation=8653.914 t_total=11398.152
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841206 id_slot=0 id_task=13997 n_ctx=4096 n_past=455 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841206
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795841206 remote_addr="127.0.0.1" remote_port=58542 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841206 id_slot=0 id_task=14254
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841206 id_slot=0 id_task=14254 p0=0
+INFO [           print_timings] prompt eval time     =    3476.82 ms /   248 tokens (   14.02 ms per token,    71.33 tokens per second) | tid="535900505336" timestamp=1795841218 id_slot=0 id_task=14254 t_prompt_processing=3476.825 n_prompt_tokens_processed=248 t_token=14.01945564516129 n_tokens_second=71.32944568679758
+INFO [           print_timings] generation eval time =    8889.95 ms /   256 runs   (   34.73 ms per token,    28.80 tokens per second) | tid="535900505336" timestamp=1795841218 id_slot=0 id_task=14254 t_token_generation=8889.955 n_decoded=256 t_token=34.72638671875 n_tokens_second=28.79654621423843
+INFO [           print_timings]           total time =   12366.78 ms | tid="535900505336" timestamp=1795841218 id_slot=0 id_task=14254 t_prompt_processing=3476.825 t_token_generation=8889.955 t_total=12366.779999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841218 id_slot=0 id_task=14254 n_ctx=4096 n_past=503 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841218
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795841218 remote_addr="127.0.0.1" remote_port=36620 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841218 id_slot=0 id_task=14511
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841218 id_slot=0 id_task=14511 p0=0
+INFO [           print_timings] prompt eval time     =    2107.90 ms /   157 tokens (   13.43 ms per token,    74.48 tokens per second) | tid="535900505336" timestamp=1795841229 id_slot=0 id_task=14511 t_prompt_processing=2107.9 n_prompt_tokens_processed=157 t_token=13.42611464968153 n_tokens_second=74.48171165615067
+INFO [           print_timings] generation eval time =    8380.27 ms /   256 runs   (   32.74 ms per token,    30.55 tokens per second) | tid="535900505336" timestamp=1795841229 id_slot=0 id_task=14511 t_token_generation=8380.267 n_decoded=256 t_token=32.73541796875 n_tokens_second=30.547952708428024
+INFO [           print_timings]           total time =   10488.17 ms | tid="535900505336" timestamp=1795841229 id_slot=0 id_task=14511 t_prompt_processing=2107.9 t_token_generation=8380.267 t_total=10488.167
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841229 id_slot=0 id_task=14511 n_ctx=4096 n_past=412 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841229
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795841229 remote_addr="127.0.0.1" remote_port=53044 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841229 id_slot=0 id_task=14768
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841229 id_slot=0 id_task=14768 p0=0
+INFO [           print_timings] prompt eval time     =    3622.45 ms /   258 tokens (   14.04 ms per token,    71.22 tokens per second) | tid="535900505336" timestamp=1795841241 id_slot=0 id_task=14768 t_prompt_processing=3622.45 n_prompt_tokens_processed=258 t_token=14.04050387596899 n_tokens_second=71.22251514858728
+INFO [           print_timings] generation eval time =    8603.31 ms /   256 runs   (   33.61 ms per token,    29.76 tokens per second) | tid="535900505336" timestamp=1795841241 id_slot=0 id_task=14768 t_token_generation=8603.305 n_decoded=256 t_token=33.60666015625 n_tokens_second=29.756006557944882
+INFO [           print_timings]           total time =   12225.76 ms | tid="535900505336" timestamp=1795841241 id_slot=0 id_task=14768 t_prompt_processing=3622.45 t_token_generation=8603.305 t_total=12225.755000000001
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841241 id_slot=0 id_task=14768 n_ctx=4096 n_past=513 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841241
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795841241 remote_addr="127.0.0.1" remote_port=47700 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841241 id_slot=0 id_task=15025
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841241 id_slot=0 id_task=15025 p0=0
+INFO [           print_timings] prompt eval time     =    3041.32 ms /   209 tokens (   14.55 ms per token,    68.72 tokens per second) | tid="535900505336" timestamp=1795841252 id_slot=0 id_task=15025 t_prompt_processing=3041.316 n_prompt_tokens_processed=209 t_token=14.551751196172248 n_tokens_second=68.72025136486968
+INFO [           print_timings] generation eval time =    8616.48 ms /   256 runs   (   33.66 ms per token,    29.71 tokens per second) | tid="535900505336" timestamp=1795841252 id_slot=0 id_task=15025 t_token_generation=8616.483 n_decoded=256 t_token=33.65813671875 n_tokens_second=29.710497891076905
+INFO [           print_timings]           total time =   11657.80 ms | tid="535900505336" timestamp=1795841252 id_slot=0 id_task=15025 t_prompt_processing=3041.316 t_token_generation=8616.483 t_total=11657.798999999999
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841252 id_slot=0 id_task=15025 n_ctx=4096 n_past=464 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841252
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795841252 remote_addr="127.0.0.1" remote_port=48598 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841252 id_slot=0 id_task=15282
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841252 id_slot=0 id_task=15282 p0=0
+INFO [           print_timings] prompt eval time     =    3312.06 ms /   238 tokens (   13.92 ms per token,    71.86 tokens per second) | tid="535900505336" timestamp=1795841264 id_slot=0 id_task=15282 t_prompt_processing=3312.056 n_prompt_tokens_processed=238 t_token=13.91620168067227 n_tokens_second=71.85868837966508
+INFO [           print_timings] generation eval time =    8708.97 ms /   256 runs   (   34.02 ms per token,    29.39 tokens per second) | tid="535900505336" timestamp=1795841264 id_slot=0 id_task=15282 t_token_generation=8708.965 n_decoded=256 t_token=34.01939453125 n_tokens_second=29.39499699447638
+INFO [           print_timings]           total time =   12021.02 ms | tid="535900505336" timestamp=1795841264 id_slot=0 id_task=15282 t_prompt_processing=3312.056 t_token_generation=8708.965 t_total=12021.021
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841264 id_slot=0 id_task=15282 n_ctx=4096 n_past=493 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841264
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795841264 remote_addr="127.0.0.1" remote_port=43774 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841264 id_slot=0 id_task=15539
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841264 id_slot=0 id_task=15539 p0=0
+INFO [           print_timings] prompt eval time     =    3159.11 ms /   226 tokens (   13.98 ms per token,    71.54 tokens per second) | tid="535900505336" timestamp=1795841276 id_slot=0 id_task=15539 t_prompt_processing=3159.107 n_prompt_tokens_processed=226 t_token=13.978349557522124 n_tokens_second=71.53920395858702
+INFO [           print_timings] generation eval time =    8806.38 ms /   256 runs   (   34.40 ms per token,    29.07 tokens per second) | tid="535900505336" timestamp=1795841276 id_slot=0 id_task=15539 t_token_generation=8806.377 n_decoded=256 t_token=34.39991015625 n_tokens_second=29.069843364643596
+INFO [           print_timings]           total time =   11965.48 ms | tid="535900505336" timestamp=1795841276 id_slot=0 id_task=15539 t_prompt_processing=3159.107 t_token_generation=8806.377 t_total=11965.484
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841276 id_slot=0 id_task=15539 n_ctx=4096 n_past=481 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841276
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795841276 remote_addr="127.0.0.1" remote_port=44936 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841276 id_slot=0 id_task=15796
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841276 id_slot=0 id_task=15796 p0=0
+INFO [           print_timings] prompt eval time     =    1813.15 ms /   146 tokens (   12.42 ms per token,    80.52 tokens per second) | tid="535900505336" timestamp=1795841287 id_slot=0 id_task=15796 t_prompt_processing=1813.151 n_prompt_tokens_processed=146 t_token=12.418842465753425 n_tokens_second=80.52280256856709
+INFO [           print_timings] generation eval time =    8315.50 ms /   256 runs   (   32.48 ms per token,    30.79 tokens per second) | tid="535900505336" timestamp=1795841287 id_slot=0 id_task=15796 t_token_generation=8315.498 n_decoded=256 t_token=32.4824140625 n_tokens_second=30.785889191483182
+INFO [           print_timings]           total time =   10128.65 ms | tid="535900505336" timestamp=1795841287 id_slot=0 id_task=15796 t_prompt_processing=1813.151 t_token_generation=8315.498 t_total=10128.649
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841287 id_slot=0 id_task=15796 n_ctx=4096 n_past=401 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841287
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795841287 remote_addr="127.0.0.1" remote_port=44324 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841287 id_slot=0 id_task=16053
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841287 id_slot=0 id_task=16053 p0=0
+INFO [           print_timings] prompt eval time     =    2326.20 ms /   166 tokens (   14.01 ms per token,    71.36 tokens per second) | tid="535900505336" timestamp=1795841297 id_slot=0 id_task=16053 t_prompt_processing=2326.195 n_prompt_tokens_processed=166 t_token=14.013222891566267 n_tokens_second=71.361171354938
+INFO [           print_timings] generation eval time =    8403.75 ms /   256 runs   (   32.83 ms per token,    30.46 tokens per second) | tid="535900505336" timestamp=1795841297 id_slot=0 id_task=16053 t_token_generation=8403.748 n_decoded=256 t_token=32.827140625 n_tokens_second=30.462598354924495
+INFO [           print_timings]           total time =   10729.94 ms | tid="535900505336" timestamp=1795841297 id_slot=0 id_task=16053 t_prompt_processing=2326.195 t_token_generation=8403.748 t_total=10729.943
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841297 id_slot=0 id_task=16053 n_ctx=4096 n_past=421 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841297
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795841297 remote_addr="127.0.0.1" remote_port=48572 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841297 id_slot=0 id_task=16310
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841297 id_slot=0 id_task=16310 p0=0
+INFO [           print_timings] prompt eval time     =    2982.47 ms /   206 tokens (   14.48 ms per token,    69.07 tokens per second) | tid="535900505336" timestamp=1795841309 id_slot=0 id_task=16310 t_prompt_processing=2982.475 n_prompt_tokens_processed=206 t_token=14.478033980582524 n_tokens_second=69.07015146815984
+INFO [           print_timings] generation eval time =    8431.45 ms /   256 runs   (   32.94 ms per token,    30.36 tokens per second) | tid="535900505336" timestamp=1795841309 id_slot=0 id_task=16310 t_token_generation=8431.45 n_decoded=256 t_token=32.9353515625 n_tokens_second=30.36251178622894
+INFO [           print_timings]           total time =   11413.93 ms | tid="535900505336" timestamp=1795841309 id_slot=0 id_task=16310 t_prompt_processing=2982.475 t_token_generation=8431.45 t_total=11413.925000000001
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841309 id_slot=0 id_task=16310 n_ctx=4096 n_past=461 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841309
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795841309 remote_addr="127.0.0.1" remote_port=41648 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841309 id_slot=0 id_task=16567
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841309 id_slot=0 id_task=16567 p0=0
+INFO [           print_timings] prompt eval time     =   33820.39 ms /  1490 tokens (   22.70 ms per token,    44.06 tokens per second) | tid="535900505336" timestamp=1795841343 id_slot=0 id_task=16567 t_prompt_processing=33820.391 n_prompt_tokens_processed=1490 t_token=22.698248993288594 n_tokens_second=44.056261797801206
+INFO [           print_timings] generation eval time =     212.05 ms /     5 runs   (   42.41 ms per token,    23.58 tokens per second) | tid="535900505336" timestamp=1795841343 id_slot=0 id_task=16567 t_token_generation=212.05 n_decoded=5 t_token=42.410000000000004 n_tokens_second=23.579344494223058
+INFO [           print_timings]           total time =   34032.44 ms | tid="535900505336" timestamp=1795841343 id_slot=0 id_task=16567 t_prompt_processing=33820.391 t_token_generation=212.05 t_total=34032.441000000006
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841343 id_slot=0 id_task=16567 n_ctx=4096 n_past=1494 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841343
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795841343 remote_addr="127.0.0.1" remote_port=51468 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841343 id_slot=0 id_task=16573
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841343 id_slot=0 id_task=16573 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841393 id_slot=0 id_task=16573 p0=2048
+INFO [           print_timings] prompt eval time     =   53933.05 ms /  2140 tokens (   25.20 ms per token,    39.68 tokens per second) | tid="535900505336" timestamp=1795841397 id_slot=0 id_task=16573 t_prompt_processing=53933.05 n_prompt_tokens_processed=2140 t_token=25.202359813084115 n_tokens_second=39.67882402348838
+INFO [           print_timings] generation eval time =     178.25 ms /     4 runs   (   44.56 ms per token,    22.44 tokens per second) | tid="535900505336" timestamp=1795841397 id_slot=0 id_task=16573 t_token_generation=178.25 n_decoded=4 t_token=44.5625 n_tokens_second=22.44039270687237
+INFO [           print_timings]           total time =   54111.30 ms | tid="535900505336" timestamp=1795841397 id_slot=0 id_task=16573 t_prompt_processing=53933.05 t_token_generation=178.25 t_total=54111.3
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841397 id_slot=0 id_task=16573 n_ctx=4096 n_past=2143 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841397
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795841397 remote_addr="127.0.0.1" remote_port=48630 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841397 id_slot=0 id_task=16579
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841397 id_slot=0 id_task=16579 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841447 id_slot=0 id_task=16579 p0=2048
+INFO [           print_timings] prompt eval time     =   50566.80 ms /  2069 tokens (   24.44 ms per token,    40.92 tokens per second) | tid="535900505336" timestamp=1795841448 id_slot=0 id_task=16579 t_prompt_processing=50566.798 n_prompt_tokens_processed=2069 t_token=24.440211696471728 n_tokens_second=40.91617586701851
+INFO [           print_timings] generation eval time =     264.94 ms /     5 runs   (   52.99 ms per token,    18.87 tokens per second) | tid="535900505336" timestamp=1795841448 id_slot=0 id_task=16579 t_token_generation=264.938 n_decoded=5 t_token=52.9876 n_tokens_second=18.87233994368494
+INFO [           print_timings]           total time =   50831.74 ms | tid="535900505336" timestamp=1795841448 id_slot=0 id_task=16579 t_prompt_processing=50566.798 t_token_generation=264.938 t_total=50831.736000000004
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841448 id_slot=0 id_task=16579 n_ctx=4096 n_past=2073 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841448
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795841448 remote_addr="127.0.0.1" remote_port=51684 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841448 id_slot=0 id_task=16586
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841448 id_slot=0 id_task=16586 p0=0
+INFO [           print_timings] prompt eval time     =   36473.64 ms /  1674 tokens (   21.79 ms per token,    45.90 tokens per second) | tid="535900505336" timestamp=1795841498 id_slot=0 id_task=16586 t_prompt_processing=36473.642 n_prompt_tokens_processed=1674 t_token=21.78831660692951 n_tokens_second=45.89615701113698
+INFO [           print_timings] generation eval time =   13621.24 ms /   256 runs   (   53.21 ms per token,    18.79 tokens per second) | tid="535900505336" timestamp=1795841498 id_slot=0 id_task=16586 t_token_generation=13621.243 n_decoded=256 t_token=53.20798046875 n_tokens_second=18.794173189627408
+INFO [           print_timings]           total time =   50094.89 ms | tid="535900505336" timestamp=1795841498 id_slot=0 id_task=16586 t_prompt_processing=36473.642 t_token_generation=13621.243 t_total=50094.885
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841498 id_slot=0 id_task=16586 n_ctx=4096 n_past=1929 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841498
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795841498 remote_addr="127.0.0.1" remote_port=48348 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841498 id_slot=0 id_task=16843
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841498 id_slot=0 id_task=16843 p0=0
+INFO [           print_timings] prompt eval time     =   37400.62 ms /  1712 tokens (   21.85 ms per token,    45.77 tokens per second) | tid="535900505336" timestamp=1795841536 id_slot=0 id_task=16843 t_prompt_processing=37400.623 n_prompt_tokens_processed=1712 t_token=21.846158294392524 n_tokens_second=45.774638566849546
+INFO [           print_timings] generation eval time =     761.27 ms /    16 runs   (   47.58 ms per token,    21.02 tokens per second) | tid="535900505336" timestamp=1795841536 id_slot=0 id_task=16843 t_token_generation=761.268 n_decoded=16 t_token=47.57925 n_tokens_second=21.01756543030838
+INFO [           print_timings]           total time =   38161.89 ms | tid="535900505336" timestamp=1795841536 id_slot=0 id_task=16843 t_prompt_processing=37400.623 t_token_generation=761.268 t_total=38161.891
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841536 id_slot=0 id_task=16843 n_ctx=4096 n_past=1727 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841536
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795841536 remote_addr="127.0.0.1" remote_port=36924 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841536 id_slot=0 id_task=16860
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841536 id_slot=0 id_task=16860 p0=0
+INFO [           print_timings] prompt eval time     =   34497.68 ms /  1623 tokens (   21.26 ms per token,    47.05 tokens per second) | tid="535900505336" timestamp=1795841571 id_slot=0 id_task=16860 t_prompt_processing=34497.683 n_prompt_tokens_processed=1623 t_token=21.255504004929143 n_tokens_second=47.046637885796564
+INFO [           print_timings] generation eval time =     190.00 ms /     5 runs   (   38.00 ms per token,    26.32 tokens per second) | tid="535900505336" timestamp=1795841571 id_slot=0 id_task=16860 t_token_generation=189.998 n_decoded=5 t_token=37.9996 n_tokens_second=26.31606648491037
+INFO [           print_timings]           total time =   34687.68 ms | tid="535900505336" timestamp=1795841571 id_slot=0 id_task=16860 t_prompt_processing=34497.683 t_token_generation=189.998 t_total=34687.681
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841571 id_slot=0 id_task=16860 n_ctx=4096 n_past=1627 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841571
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795841571 remote_addr="127.0.0.1" remote_port=35474 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841571 id_slot=0 id_task=16866
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841571 id_slot=0 id_task=16866 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841619 id_slot=0 id_task=16866 p0=2048
+INFO [           print_timings] prompt eval time     =   54823.43 ms /  2216 tokens (   24.74 ms per token,    40.42 tokens per second) | tid="535900505336" timestamp=1795841626 id_slot=0 id_task=16866 t_prompt_processing=54823.427 n_prompt_tokens_processed=2216 t_token=24.739813628158846 n_tokens_second=40.420676365233426
+INFO [           print_timings] generation eval time =     171.21 ms /     4 runs   (   42.80 ms per token,    23.36 tokens per second) | tid="535900505336" timestamp=1795841626 id_slot=0 id_task=16866 t_token_generation=171.206 n_decoded=4 t_token=42.8015 n_tokens_second=23.363667161197622
+INFO [           print_timings]           total time =   54994.63 ms | tid="535900505336" timestamp=1795841626 id_slot=0 id_task=16866 t_prompt_processing=54823.427 t_token_generation=171.206 t_total=54994.633
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841626 id_slot=0 id_task=16866 n_ctx=4096 n_past=2219 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841626
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795841626 remote_addr="127.0.0.1" remote_port=35226 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841626 id_slot=0 id_task=16872
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841626 id_slot=0 id_task=16872 p0=0
+INFO [           print_timings] prompt eval time     =   39888.86 ms /  1807 tokens (   22.07 ms per token,    45.30 tokens per second) | tid="535900505336" timestamp=1795841679 id_slot=0 id_task=16872 t_prompt_processing=39888.865 n_prompt_tokens_processed=1807 t_token=22.074634753735474 n_tokens_second=45.30086278463927
+INFO [           print_timings] generation eval time =   13335.38 ms /   256 runs   (   52.09 ms per token,    19.20 tokens per second) | tid="535900505336" timestamp=1795841679 id_slot=0 id_task=16872 t_token_generation=13335.381 n_decoded=256 t_token=52.09133203125 n_tokens_second=19.197051812767857
+INFO [           print_timings]           total time =   53224.25 ms | tid="535900505336" timestamp=1795841679 id_slot=0 id_task=16872 t_prompt_processing=39888.865 t_token_generation=13335.381 t_total=53224.246
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841679 id_slot=0 id_task=16872 n_ctx=4096 n_past=2062 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841679
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795841679 remote_addr="127.0.0.1" remote_port=37188 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841679 id_slot=0 id_task=17129
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841679 id_slot=0 id_task=17129 p0=0
+INFO [           print_timings] prompt eval time     =   38378.94 ms /  1760 tokens (   21.81 ms per token,    45.86 tokens per second) | tid="535900505336" timestamp=1795841718 id_slot=0 id_task=17129 t_prompt_processing=38378.939 n_prompt_tokens_processed=1760 t_token=21.80621534090909 n_tokens_second=45.858485040454084
+INFO [           print_timings] generation eval time =     204.57 ms /     5 runs   (   40.91 ms per token,    24.44 tokens per second) | tid="535900505336" timestamp=1795841718 id_slot=0 id_task=17129 t_token_generation=204.566 n_decoded=5 t_token=40.9132 n_tokens_second=24.441989382399814
+INFO [           print_timings]           total time =   38583.50 ms | tid="535900505336" timestamp=1795841718 id_slot=0 id_task=17129 t_prompt_processing=38378.939 t_token_generation=204.566 t_total=38583.505
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841718 id_slot=0 id_task=17129 n_ctx=4096 n_past=1764 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841718
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795841718 remote_addr="127.0.0.1" remote_port=56572 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841718 id_slot=0 id_task=17135
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841718 id_slot=0 id_task=17135 p0=0
+INFO [           print_timings] prompt eval time     =   27645.21 ms /  1415 tokens (   19.54 ms per token,    51.18 tokens per second) | tid="535900505336" timestamp=1795841748 id_slot=0 id_task=17135 t_prompt_processing=27645.207 n_prompt_tokens_processed=1415 t_token=19.537248763250883 n_tokens_second=51.18427943042713
+INFO [           print_timings] generation eval time =    2671.08 ms /    58 runs   (   46.05 ms per token,    21.71 tokens per second) | tid="535900505336" timestamp=1795841748 id_slot=0 id_task=17135 t_token_generation=2671.079 n_decoded=58 t_token=46.05308620689655 n_tokens_second=21.714071354684755
+INFO [           print_timings]           total time =   30316.29 ms | tid="535900505336" timestamp=1795841748 id_slot=0 id_task=17135 t_prompt_processing=27645.207 t_token_generation=2671.079 t_total=30316.286
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841748 id_slot=0 id_task=17135 n_ctx=4096 n_past=1472 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841748
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795841748 remote_addr="127.0.0.1" remote_port=42720 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841748 id_slot=0 id_task=17194
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841748 id_slot=0 id_task=17194 p0=0
+INFO [           print_timings] prompt eval time     =   40861.54 ms /  1840 tokens (   22.21 ms per token,    45.03 tokens per second) | tid="535900505336" timestamp=1795841789 id_slot=0 id_task=17194 t_prompt_processing=40861.535 n_prompt_tokens_processed=1840 t_token=22.20735597826087 n_tokens_second=45.03012429660315
+INFO [           print_timings] generation eval time =     158.46 ms /     4 runs   (   39.61 ms per token,    25.24 tokens per second) | tid="535900505336" timestamp=1795841789 id_slot=0 id_task=17194 t_token_generation=158.457 n_decoded=4 t_token=39.61425 n_tokens_second=25.243441438371296
+INFO [           print_timings]           total time =   41019.99 ms | tid="535900505336" timestamp=1795841789 id_slot=0 id_task=17194 t_prompt_processing=40861.535 t_token_generation=158.457 t_total=41019.992000000006
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841789 id_slot=0 id_task=17194 n_ctx=4096 n_past=1843 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841789
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795841789 remote_addr="127.0.0.1" remote_port=33566 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841789 id_slot=0 id_task=17199
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841789 id_slot=0 id_task=17199 p0=0
+INFO [           print_timings] prompt eval time     =   38157.95 ms /  1764 tokens (   21.63 ms per token,    46.23 tokens per second) | tid="535900505336" timestamp=1795841841 id_slot=0 id_task=17199 t_prompt_processing=38157.948 n_prompt_tokens_processed=1764 t_token=21.631489795918366 n_tokens_second=46.228900988072006
+INFO [           print_timings] generation eval time =   13675.89 ms /   256 runs   (   53.42 ms per token,    18.72 tokens per second) | tid="535900505336" timestamp=1795841841 id_slot=0 id_task=17199 t_token_generation=13675.888 n_decoded=256 t_token=53.4214375 n_tokens_second=18.719076962314986
+INFO [           print_timings]           total time =   51833.84 ms | tid="535900505336" timestamp=1795841841 id_slot=0 id_task=17199 t_prompt_processing=38157.948 t_token_generation=13675.888 t_total=51833.835999999996
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841841 id_slot=0 id_task=17199 n_ctx=4096 n_past=2019 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841841
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795841841 remote_addr="127.0.0.1" remote_port=60670 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841841 id_slot=0 id_task=17456
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841841 id_slot=0 id_task=17456 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841888 id_slot=0 id_task=17456 p0=2048
+INFO [           print_timings] prompt eval time     =   55448.06 ms /  2252 tokens (   24.62 ms per token,    40.61 tokens per second) | tid="535900505336" timestamp=1795841896 id_slot=0 id_task=17456 t_prompt_processing=55448.061 n_prompt_tokens_processed=2252 t_token=24.621696714031973 n_tokens_second=40.614585242214325
+INFO [           print_timings] generation eval time =     231.47 ms /     5 runs   (   46.29 ms per token,    21.60 tokens per second) | tid="535900505336" timestamp=1795841896 id_slot=0 id_task=17456 t_token_generation=231.468 n_decoded=5 t_token=46.2936 n_tokens_second=21.601258057269256
+INFO [           print_timings]           total time =   55679.53 ms | tid="535900505336" timestamp=1795841896 id_slot=0 id_task=17456 t_prompt_processing=55448.061 t_token_generation=231.468 t_total=55679.529
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841896 id_slot=0 id_task=17456 n_ctx=4096 n_past=2256 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841896
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795841896 remote_addr="127.0.0.1" remote_port=43054 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841896 id_slot=0 id_task=17463
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841896 id_slot=0 id_task=17463 p0=0
+INFO [           print_timings] prompt eval time     =   38030.36 ms /  1767 tokens (   21.52 ms per token,    46.46 tokens per second) | tid="535900505336" timestamp=1795841935 id_slot=0 id_task=17463 t_prompt_processing=38030.356 n_prompt_tokens_processed=1767 t_token=21.522555744199206 n_tokens_second=46.462883492334385
+INFO [           print_timings] generation eval time =     102.92 ms /     3 runs   (   34.31 ms per token,    29.15 tokens per second) | tid="535900505336" timestamp=1795841935 id_slot=0 id_task=17463 t_token_generation=102.925 n_decoded=3 t_token=34.30833333333333 n_tokens_second=29.14743745445713
+INFO [           print_timings]           total time =   38133.28 ms | tid="535900505336" timestamp=1795841935 id_slot=0 id_task=17463 t_prompt_processing=38030.356 t_token_generation=102.925 t_total=38133.281
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841935 id_slot=0 id_task=17463 n_ctx=4096 n_past=1769 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841935
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795841935 remote_addr="127.0.0.1" remote_port=37776 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841935 id_slot=0 id_task=17467
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841935 id_slot=0 id_task=17467 p0=0
+INFO [           print_timings] prompt eval time     =   29927.17 ms /  1502 tokens (   19.92 ms per token,    50.19 tokens per second) | tid="535900505336" timestamp=1795841965 id_slot=0 id_task=17467 t_prompt_processing=29927.173 n_prompt_tokens_processed=1502 t_token=19.924882157123832 n_tokens_second=50.188502602634735
+INFO [           print_timings] generation eval time =     175.28 ms /     5 runs   (   35.06 ms per token,    28.53 tokens per second) | tid="535900505336" timestamp=1795841965 id_slot=0 id_task=17467 t_token_generation=175.279 n_decoded=5 t_token=35.0558 n_tokens_second=28.52595005676664
+INFO [           print_timings]           total time =   30102.45 ms | tid="535900505336" timestamp=1795841965 id_slot=0 id_task=17467 t_prompt_processing=29927.173 t_token_generation=175.279 t_total=30102.451999999997
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795841965 id_slot=0 id_task=17467 n_ctx=4096 n_past=1506 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795841965
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795841965 remote_addr="127.0.0.1" remote_port=38086 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795841965 id_slot=0 id_task=17473
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795841965 id_slot=0 id_task=17473 p0=0
+INFO [           print_timings] prompt eval time     =   26483.99 ms /  1380 tokens (   19.19 ms per token,    52.11 tokens per second) | tid="535900505336" timestamp=1795842003 id_slot=0 id_task=17473 t_prompt_processing=26483.991 n_prompt_tokens_processed=1380 t_token=19.19129782608696 n_tokens_second=52.10695019493097
+INFO [           print_timings] generation eval time =   12197.36 ms /   256 runs   (   47.65 ms per token,    20.99 tokens per second) | tid="535900505336" timestamp=1795842003 id_slot=0 id_task=17473 t_token_generation=12197.365 n_decoded=256 t_token=47.64595703125 n_tokens_second=20.988139651473904
+INFO [           print_timings]           total time =   38681.36 ms | tid="535900505336" timestamp=1795842003 id_slot=0 id_task=17473 t_prompt_processing=26483.991 t_token_generation=12197.365 t_total=38681.356
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842003 id_slot=0 id_task=17473 n_ctx=4096 n_past=1635 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842003
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795842003 remote_addr="127.0.0.1" remote_port=58680 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842003 id_slot=0 id_task=17730
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842003 id_slot=0 id_task=17730 p0=0
+INFO [           print_timings] prompt eval time     =   40725.97 ms /  1839 tokens (   22.15 ms per token,    45.16 tokens per second) | tid="535900505336" timestamp=1795842044 id_slot=0 id_task=17730 t_prompt_processing=40725.973 n_prompt_tokens_processed=1839 t_token=22.145716693855356 n_tokens_second=45.155458900883716
+INFO [           print_timings] generation eval time =     197.85 ms /     5 runs   (   39.57 ms per token,    25.27 tokens per second) | tid="535900505336" timestamp=1795842044 id_slot=0 id_task=17730 t_token_generation=197.854 n_decoded=5 t_token=39.570800000000006 n_tokens_second=25.27115954188442
+INFO [           print_timings]           total time =   40923.83 ms | tid="535900505336" timestamp=1795842044 id_slot=0 id_task=17730 t_prompt_processing=40725.973 t_token_generation=197.854 t_total=40923.827
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842044 id_slot=0 id_task=17730 n_ctx=4096 n_past=1843 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842044
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795842044 remote_addr="127.0.0.1" remote_port=35750 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842044 id_slot=0 id_task=17736
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842044 id_slot=0 id_task=17736 p0=0
+INFO [           print_timings] prompt eval time     =   40563.86 ms /  1832 tokens (   22.14 ms per token,    45.16 tokens per second) | tid="535900505336" timestamp=1795842085 id_slot=0 id_task=17736 t_prompt_processing=40563.864 n_prompt_tokens_processed=1832 t_token=22.141847161572052 n_tokens_second=45.16335031593637
+INFO [           print_timings] generation eval time =     156.57 ms /     4 runs   (   39.14 ms per token,    25.55 tokens per second) | tid="535900505336" timestamp=1795842085 id_slot=0 id_task=17736 t_token_generation=156.575 n_decoded=4 t_token=39.14375 n_tokens_second=25.546862525946032
+INFO [           print_timings]           total time =   40720.44 ms | tid="535900505336" timestamp=1795842085 id_slot=0 id_task=17736 t_prompt_processing=40563.864 t_token_generation=156.575 t_total=40720.439
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842085 id_slot=0 id_task=17736 n_ctx=4096 n_past=1835 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842085
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795842085 remote_addr="127.0.0.1" remote_port=44318 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842085 id_slot=0 id_task=17741
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842085 id_slot=0 id_task=17741 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842132 id_slot=0 id_task=17741 p0=2048
+INFO [           print_timings] prompt eval time     =   52343.79 ms /  2188 tokens (   23.92 ms per token,    41.80 tokens per second) | tid="535900505336" timestamp=1795842137 id_slot=0 id_task=17741 t_prompt_processing=52343.786 n_prompt_tokens_processed=2188 t_token=23.9231197440585 n_tokens_second=41.800568266116635
+INFO [           print_timings] generation eval time =     166.68 ms /     4 runs   (   41.67 ms per token,    24.00 tokens per second) | tid="535900505336" timestamp=1795842137 id_slot=0 id_task=17741 t_token_generation=166.677 n_decoded=4 t_token=41.66925 n_tokens_second=23.99851209225028
+INFO [           print_timings]           total time =   52510.46 ms | tid="535900505336" timestamp=1795842137 id_slot=0 id_task=17741 t_prompt_processing=52343.786 t_token_generation=166.677 t_total=52510.463
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842137 id_slot=0 id_task=17741 n_ctx=4096 n_past=2191 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842137
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795842137 remote_addr="127.0.0.1" remote_port=46264 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842137 id_slot=0 id_task=17747
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842138 id_slot=0 id_task=17747 p0=0
+INFO [           print_timings] prompt eval time     =   38948.16 ms /  1808 tokens (   21.54 ms per token,    46.42 tokens per second) | tid="535900505336" timestamp=1795842190 id_slot=0 id_task=17747 t_prompt_processing=38948.156 n_prompt_tokens_processed=1808 t_token=21.54212168141593 n_tokens_second=46.420682920136194
+INFO [           print_timings] generation eval time =   13590.73 ms /   256 runs   (   53.09 ms per token,    18.84 tokens per second) | tid="535900505336" timestamp=1795842190 id_slot=0 id_task=17747 t_token_generation=13590.733 n_decoded=256 t_token=53.08880078125 n_tokens_second=18.83636445510334
+INFO [           print_timings]           total time =   52538.89 ms | tid="535900505336" timestamp=1795842190 id_slot=0 id_task=17747 t_prompt_processing=38948.156 t_token_generation=13590.733 t_total=52538.889
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842190 id_slot=0 id_task=17747 n_ctx=4096 n_past=2063 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842190
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795842190 remote_addr="127.0.0.1" remote_port=36646 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842190 id_slot=0 id_task=18004
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842190 id_slot=0 id_task=18004 p0=0
+INFO [           print_timings] prompt eval time     =   44882.67 ms /  1969 tokens (   22.79 ms per token,    43.87 tokens per second) | tid="535900505336" timestamp=1795842235 id_slot=0 id_task=18004 t_prompt_processing=44882.668 n_prompt_tokens_processed=1969 t_token=22.794651091924834 n_tokens_second=43.869941065000866
+INFO [           print_timings] generation eval time =     195.48 ms /     5 runs   (   39.10 ms per token,    25.58 tokens per second) | tid="535900505336" timestamp=1795842235 id_slot=0 id_task=18004 t_token_generation=195.48 n_decoded=5 t_token=39.096 n_tokens_second=25.578064252097402
+INFO [           print_timings]           total time =   45078.15 ms | tid="535900505336" timestamp=1795842235 id_slot=0 id_task=18004 t_prompt_processing=44882.668 t_token_generation=195.48 t_total=45078.148
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842235 id_slot=0 id_task=18004 n_ctx=4096 n_past=1973 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842235
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795842235 remote_addr="127.0.0.1" remote_port=54460 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842235 id_slot=0 id_task=18010
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842235 id_slot=0 id_task=18010 p0=0
+INFO [           print_timings] prompt eval time     =   41882.05 ms /  1884 tokens (   22.23 ms per token,    44.98 tokens per second) | tid="535900505336" timestamp=1795842277 id_slot=0 id_task=18010 t_prompt_processing=41882.049 n_prompt_tokens_processed=1884 t_token=22.23038694267516 n_tokens_second=44.983472513486625
+INFO [           print_timings] generation eval time =     166.81 ms /     4 runs   (   41.70 ms per token,    23.98 tokens per second) | tid="535900505336" timestamp=1795842277 id_slot=0 id_task=18010 t_token_generation=166.808 n_decoded=4 t_token=41.702 n_tokens_second=23.979665243873196
+INFO [           print_timings]           total time =   42048.86 ms | tid="535900505336" timestamp=1795842277 id_slot=0 id_task=18010 t_prompt_processing=41882.049 t_token_generation=166.808 t_total=42048.856999999996
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842277 id_slot=0 id_task=18010 n_ctx=4096 n_past=1887 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842277
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795842277 remote_addr="127.0.0.1" remote_port=57212 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842277 id_slot=0 id_task=18015
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842277 id_slot=0 id_task=18015 p0=0
+INFO [           print_timings] prompt eval time     =   24184.10 ms /  1294 tokens (   18.69 ms per token,    53.51 tokens per second) | tid="535900505336" timestamp=1795842310 id_slot=0 id_task=18015 t_prompt_processing=24184.098 n_prompt_tokens_processed=1294 t_token=18.68941112828439 n_tokens_second=53.506233724325796
+INFO [           print_timings] generation eval time =    8481.20 ms /   184 runs   (   46.09 ms per token,    21.70 tokens per second) | tid="535900505336" timestamp=1795842310 id_slot=0 id_task=18015 t_token_generation=8481.199 n_decoded=184 t_token=46.09347282608696 n_tokens_second=21.69504571228667
+INFO [           print_timings]           total time =   32665.30 ms | tid="535900505336" timestamp=1795842310 id_slot=0 id_task=18015 t_prompt_processing=24184.098 t_token_generation=8481.199 t_total=32665.297000000002
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842310 id_slot=0 id_task=18015 n_ctx=4096 n_past=1477 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842310
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795842310 remote_addr="127.0.0.1" remote_port=43872 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842310 id_slot=0 id_task=18200
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842310 id_slot=0 id_task=18200 p0=0
+INFO [           print_timings] prompt eval time     =   40319.06 ms /  1838 tokens (   21.94 ms per token,    45.59 tokens per second) | tid="535900505336" timestamp=1795842364 id_slot=0 id_task=18200 t_prompt_processing=40319.057 n_prompt_tokens_processed=1838 t_token=21.93637486398259 n_tokens_second=45.58638362995444
+INFO [           print_timings] generation eval time =   13800.17 ms /   256 runs   (   53.91 ms per token,    18.55 tokens per second) | tid="535900505336" timestamp=1795842364 id_slot=0 id_task=18200 t_token_generation=13800.168 n_decoded=256 t_token=53.90690625 n_tokens_second=18.550498805521787
+INFO [           print_timings]           total time =   54119.22 ms | tid="535900505336" timestamp=1795842364 id_slot=0 id_task=18200 t_prompt_processing=40319.057 t_token_generation=13800.168 t_total=54119.225
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842364 id_slot=0 id_task=18200 n_ctx=4096 n_past=2093 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842364
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795842364 remote_addr="127.0.0.1" remote_port=42992 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842364 id_slot=0 id_task=18457
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842364 id_slot=0 id_task=18457 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842412 id_slot=0 id_task=18457 p0=2048
+INFO [           print_timings] prompt eval time     =   51268.51 ms /  2145 tokens (   23.90 ms per token,    41.84 tokens per second) | tid="535900505336" timestamp=1795842416 id_slot=0 id_task=18457 t_prompt_processing=51268.515 n_prompt_tokens_processed=2145 t_token=23.901405594405595 n_tokens_second=41.838543597371604
+INFO [           print_timings] generation eval time =     916.47 ms /    17 runs   (   53.91 ms per token,    18.55 tokens per second) | tid="535900505336" timestamp=1795842416 id_slot=0 id_task=18457 t_token_generation=916.472 n_decoded=17 t_token=53.910117647058826 n_tokens_second=18.549393762166222
+INFO [           print_timings]           total time =   52184.99 ms | tid="535900505336" timestamp=1795842416 id_slot=0 id_task=18457 t_prompt_processing=51268.515 t_token_generation=916.472 t_total=52184.987
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842416 id_slot=0 id_task=18457 n_ctx=4096 n_past=2161 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842416
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795842416 remote_addr="127.0.0.1" remote_port=48494 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842416 id_slot=0 id_task=18476
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842416 id_slot=0 id_task=18476 p0=0
+INFO [           print_timings] prompt eval time     =   36663.31 ms /  1711 tokens (   21.43 ms per token,    46.67 tokens per second) | tid="535900505336" timestamp=1795842453 id_slot=0 id_task=18476 t_prompt_processing=36663.314 n_prompt_tokens_processed=1711 t_token=21.428003506721215 n_tokens_second=46.66790350703158
+INFO [           print_timings] generation eval time =     150.94 ms /     4 runs   (   37.73 ms per token,    26.50 tokens per second) | tid="535900505336" timestamp=1795842453 id_slot=0 id_task=18476 t_token_generation=150.939 n_decoded=4 t_token=37.73475 n_tokens_second=26.500771834979695
+INFO [           print_timings]           total time =   36814.25 ms | tid="535900505336" timestamp=1795842453 id_slot=0 id_task=18476 t_prompt_processing=36663.314 t_token_generation=150.939 t_total=36814.253
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842453 id_slot=0 id_task=18476 n_ctx=4096 n_past=1714 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842453
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795842453 remote_addr="127.0.0.1" remote_port=56668 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842453 id_slot=0 id_task=18481
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842453 id_slot=0 id_task=18481 p0=0
+INFO [           print_timings] prompt eval time     =   40723.55 ms /  1849 tokens (   22.02 ms per token,    45.40 tokens per second) | tid="535900505336" timestamp=1795842494 id_slot=0 id_task=18481 t_prompt_processing=40723.548 n_prompt_tokens_processed=1849 t_token=22.024633856138454 n_tokens_second=45.40370598357491
+INFO [           print_timings] generation eval time =     206.24 ms /     5 runs   (   41.25 ms per token,    24.24 tokens per second) | tid="535900505336" timestamp=1795842494 id_slot=0 id_task=18481 t_token_generation=206.235 n_decoded=5 t_token=41.247 n_tokens_second=24.24418745605741
+INFO [           print_timings]           total time =   40929.78 ms | tid="535900505336" timestamp=1795842494 id_slot=0 id_task=18481 t_prompt_processing=40723.548 t_token_generation=206.235 t_total=40929.783
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842494 id_slot=0 id_task=18481 n_ctx=4096 n_past=1853 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842494
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795842494 remote_addr="127.0.0.1" remote_port=54256 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842494 id_slot=0 id_task=18487
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842494 id_slot=0 id_task=18487 p0=0
+INFO [           print_timings] prompt eval time     =   47400.23 ms /  2048 tokens (   23.14 ms per token,    43.21 tokens per second) | tid="535900505336" timestamp=1795842556 id_slot=0 id_task=18487 t_prompt_processing=47400.234 n_prompt_tokens_processed=2048 t_token=23.1446455078125 n_tokens_second=43.206537756754535
+INFO [           print_timings] generation eval time =   14422.00 ms /   256 runs   (   56.34 ms per token,    17.75 tokens per second) | tid="535900505336" timestamp=1795842556 id_slot=0 id_task=18487 t_token_generation=14421.995 n_decoded=256 t_token=56.33591796875 n_tokens_second=17.750664869874104
+INFO [           print_timings]           total time =   61822.23 ms | tid="535900505336" timestamp=1795842556 id_slot=0 id_task=18487 t_prompt_processing=47400.234 t_token_generation=14421.995 t_total=61822.229
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842556 id_slot=0 id_task=18487 n_ctx=4096 n_past=2303 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842556
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795842556 remote_addr="127.0.0.1" remote_port=41976 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842556 id_slot=0 id_task=18744
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842556 id_slot=0 id_task=18744 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842604 id_slot=0 id_task=18744 p0=2048
+INFO [           print_timings] prompt eval time     =   55833.09 ms /  2266 tokens (   24.64 ms per token,    40.59 tokens per second) | tid="535900505336" timestamp=1795842612 id_slot=0 id_task=18744 t_prompt_processing=55833.088 n_prompt_tokens_processed=2266 t_token=24.639491615180937 n_tokens_second=40.58525295967868
+INFO [           print_timings] generation eval time =     236.56 ms /     5 runs   (   47.31 ms per token,    21.14 tokens per second) | tid="535900505336" timestamp=1795842612 id_slot=0 id_task=18744 t_token_generation=236.562 n_decoded=5 t_token=47.312400000000004 n_tokens_second=21.136108081602284
+INFO [           print_timings]           total time =   56069.65 ms | tid="535900505336" timestamp=1795842612 id_slot=0 id_task=18744 t_prompt_processing=55833.088 t_token_generation=236.562 t_total=56069.65
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842612 id_slot=0 id_task=18744 n_ctx=4096 n_past=2270 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842612
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795842612 remote_addr="127.0.0.1" remote_port=47520 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842612 id_slot=0 id_task=18751
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842612 id_slot=0 id_task=18751 p0=0
+INFO [           print_timings] prompt eval time     =   32522.67 ms /  1583 tokens (   20.54 ms per token,    48.67 tokens per second) | tid="535900505336" timestamp=1795842644 id_slot=0 id_task=18751 t_prompt_processing=32522.668 n_prompt_tokens_processed=1583 t_token=20.544957675300065 n_tokens_second=48.673743494844885
+INFO [           print_timings] generation eval time =     136.84 ms /     4 runs   (   34.21 ms per token,    29.23 tokens per second) | tid="535900505336" timestamp=1795842644 id_slot=0 id_task=18751 t_token_generation=136.843 n_decoded=4 t_token=34.21075 n_tokens_second=29.23057810775853
+INFO [           print_timings]           total time =   32659.51 ms | tid="535900505336" timestamp=1795842644 id_slot=0 id_task=18751 t_prompt_processing=32522.668 t_token_generation=136.843 t_total=32659.511000000002
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842644 id_slot=0 id_task=18751 n_ctx=4096 n_past=1586 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842644
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795842644 remote_addr="127.0.0.1" remote_port=35918 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842644 id_slot=0 id_task=18756
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842644 id_slot=0 id_task=18756 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842692 id_slot=0 id_task=18756 p0=2048
+INFO [           print_timings] prompt eval time     =   52314.91 ms /  2183 tokens (   23.96 ms per token,    41.73 tokens per second) | tid="535900505336" timestamp=1795842698 id_slot=0 id_task=18756 t_prompt_processing=52314.913 n_prompt_tokens_processed=2183 t_token=23.964687585890974 n_tokens_second=41.728063277100354
+INFO [           print_timings] generation eval time =    1623.11 ms /    29 runs   (   55.97 ms per token,    17.87 tokens per second) | tid="535900505336" timestamp=1795842698 id_slot=0 id_task=18756 t_token_generation=1623.114 n_decoded=29 t_token=55.96944827586207 n_tokens_second=17.86689043406686
+INFO [           print_timings]           total time =   53938.03 ms | tid="535900505336" timestamp=1795842698 id_slot=0 id_task=18756 t_prompt_processing=52314.913 t_token_generation=1623.114 t_total=53938.027
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842698 id_slot=0 id_task=18756 n_ctx=4096 n_past=2211 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842698
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795842698 remote_addr="127.0.0.1" remote_port=58992 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842698 id_slot=0 id_task=18787
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842698 id_slot=0 id_task=18787 p0=0
+INFO [           print_timings] prompt eval time     =   43267.84 ms /  1942 tokens (   22.28 ms per token,    44.88 tokens per second) | tid="535900505336" timestamp=1795842743 id_slot=0 id_task=18787 t_prompt_processing=43267.84 n_prompt_tokens_processed=1942 t_token=22.280041194644696 n_tokens_second=44.883220424222706
+INFO [           print_timings] generation eval time =     805.71 ms /    16 runs   (   50.36 ms per token,    19.86 tokens per second) | tid="535900505336" timestamp=1795842743 id_slot=0 id_task=18787 t_token_generation=805.706 n_decoded=16 t_token=50.356625 n_tokens_second=19.858360245548624
+INFO [           print_timings]           total time =   44073.55 ms | tid="535900505336" timestamp=1795842743 id_slot=0 id_task=18787 t_prompt_processing=43267.84 t_token_generation=805.706 t_total=44073.545999999995
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842743 id_slot=0 id_task=18787 n_ctx=4096 n_past=1957 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842743
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795842743 remote_addr="127.0.0.1" remote_port=48766 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842743 id_slot=0 id_task=18804
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842743 id_slot=0 id_task=18804 p0=0
+INFO [           print_timings] prompt eval time     =   46226.53 ms /  2016 tokens (   22.93 ms per token,    43.61 tokens per second) | tid="535900505336" timestamp=1795842789 id_slot=0 id_task=18804 t_prompt_processing=46226.53 n_prompt_tokens_processed=2016 t_token=22.929826388888888 n_tokens_second=43.61132016614702
+INFO [           print_timings] generation eval time =     217.57 ms /     5 runs   (   43.51 ms per token,    22.98 tokens per second) | tid="535900505336" timestamp=1795842789 id_slot=0 id_task=18804 t_token_generation=217.566 n_decoded=5 t_token=43.5132 n_tokens_second=22.981532040851974
+INFO [           print_timings]           total time =   46444.10 ms | tid="535900505336" timestamp=1795842789 id_slot=0 id_task=18804 t_prompt_processing=46226.53 t_token_generation=217.566 t_total=46444.096
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842789 id_slot=0 id_task=18804 n_ctx=4096 n_past=2020 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842789
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795842789 remote_addr="127.0.0.1" remote_port=53560 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842789 id_slot=0 id_task=18810
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842789 id_slot=0 id_task=18810 p0=0
+INFO [           print_timings] prompt eval time     =   35647.51 ms /  1703 tokens (   20.93 ms per token,    47.77 tokens per second) | tid="535900505336" timestamp=1795842825 id_slot=0 id_task=18810 t_prompt_processing=35647.512 n_prompt_tokens_processed=1703 t_token=20.932185554903114 n_tokens_second=47.77332005667043
+INFO [           print_timings] generation eval time =     147.37 ms /     4 runs   (   36.84 ms per token,    27.14 tokens per second) | tid="535900505336" timestamp=1795842825 id_slot=0 id_task=18810 t_token_generation=147.366 n_decoded=4 t_token=36.8415 n_tokens_second=27.14330306855041
+INFO [           print_timings]           total time =   35794.88 ms | tid="535900505336" timestamp=1795842825 id_slot=0 id_task=18810 t_prompt_processing=35647.512 t_token_generation=147.366 t_total=35794.878000000004
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842825 id_slot=0 id_task=18810 n_ctx=4096 n_past=1706 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842825
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795842825 remote_addr="127.0.0.1" remote_port=50080 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842825 id_slot=0 id_task=18815
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842825 id_slot=0 id_task=18815 p0=0
+INFO [           print_timings] prompt eval time     =   22660.02 ms /  1251 tokens (   18.11 ms per token,    55.21 tokens per second) | tid="535900505336" timestamp=1795842849 id_slot=0 id_task=18815 t_prompt_processing=22660.018 n_prompt_tokens_processed=1251 t_token=18.11352358113509 n_tokens_second=55.20737009123294
+INFO [           print_timings] generation eval time =    1249.81 ms /    29 runs   (   43.10 ms per token,    23.20 tokens per second) | tid="535900505336" timestamp=1795842849 id_slot=0 id_task=18815 t_token_generation=1249.805 n_decoded=29 t_token=43.096724137931034 n_tokens_second=23.20361976468329
+INFO [           print_timings]           total time =   23909.82 ms | tid="535900505336" timestamp=1795842849 id_slot=0 id_task=18815 t_prompt_processing=22660.018 t_token_generation=1249.805 t_total=23909.823
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842849 id_slot=0 id_task=18815 n_ctx=4096 n_past=1279 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842849
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795842849 remote_addr="127.0.0.1" remote_port=52784 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842849 id_slot=0 id_task=18845
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842849 id_slot=0 id_task=18845 p0=0
+INFO [           print_timings] prompt eval time     =   38730.72 ms /  1797 tokens (   21.55 ms per token,    46.40 tokens per second) | tid="535900505336" timestamp=1795842888 id_slot=0 id_task=18845 t_prompt_processing=38730.725 n_prompt_tokens_processed=1797 t_token=21.552991096271562 n_tokens_second=46.39727244971531
+INFO [           print_timings] generation eval time =     800.96 ms /    16 runs   (   50.06 ms per token,    19.98 tokens per second) | tid="535900505336" timestamp=1795842888 id_slot=0 id_task=18845 t_token_generation=800.958 n_decoded=16 t_token=50.059875 n_tokens_second=19.97607864582163
+INFO [           print_timings]           total time =   39531.68 ms | tid="535900505336" timestamp=1795842888 id_slot=0 id_task=18845 t_prompt_processing=38730.725 t_token_generation=800.958 t_total=39531.683
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842888 id_slot=0 id_task=18845 n_ctx=4096 n_past=1812 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842888
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795842888 remote_addr="127.0.0.1" remote_port=37440 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842888 id_slot=0 id_task=18862
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842888 id_slot=0 id_task=18862 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842935 id_slot=0 id_task=18862 p0=2048
+INFO [           print_timings] prompt eval time     =   51219.01 ms /  2163 tokens (   23.68 ms per token,    42.23 tokens per second) | tid="535900505336" timestamp=1795842940 id_slot=0 id_task=18862 t_prompt_processing=51219.013 n_prompt_tokens_processed=2163 t_token=23.679617660656493 n_tokens_second=42.2304115856352
+INFO [           print_timings] generation eval time =     209.62 ms /     5 runs   (   41.92 ms per token,    23.85 tokens per second) | tid="535900505336" timestamp=1795842940 id_slot=0 id_task=18862 t_token_generation=209.622 n_decoded=5 t_token=41.924400000000006 n_tokens_second=23.85245823434563
+INFO [           print_timings]           total time =   51428.64 ms | tid="535900505336" timestamp=1795842940 id_slot=0 id_task=18862 t_prompt_processing=51219.013 t_token_generation=209.622 t_total=51428.635
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842940 id_slot=0 id_task=18862 n_ctx=4096 n_past=2167 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842940
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795842940 remote_addr="127.0.0.1" remote_port=45722 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842940 id_slot=0 id_task=18869
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842940 id_slot=0 id_task=18869 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842987 id_slot=0 id_task=18869 p0=2048
+INFO [           print_timings] prompt eval time     =   48925.74 ms /  2101 tokens (   23.29 ms per token,    42.94 tokens per second) | tid="535900505336" timestamp=1795842990 id_slot=0 id_task=18869 t_prompt_processing=48925.744 n_prompt_tokens_processed=2101 t_token=23.2868843407901 n_tokens_second=42.942627505061544
+INFO [           print_timings] generation eval time =    1484.35 ms /    28 runs   (   53.01 ms per token,    18.86 tokens per second) | tid="535900505336" timestamp=1795842990 id_slot=0 id_task=18869 t_token_generation=1484.348 n_decoded=28 t_token=53.01242857142857 n_tokens_second=18.86350101189209
+INFO [           print_timings]           total time =   50410.09 ms | tid="535900505336" timestamp=1795842990 id_slot=0 id_task=18869 t_prompt_processing=48925.744 t_token_generation=1484.348 t_total=50410.092
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795842990 id_slot=0 id_task=18869 n_ctx=4096 n_past=2128 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795842990
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795842990 remote_addr="127.0.0.1" remote_port=35660 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795842990 id_slot=0 id_task=18899
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795842990 id_slot=0 id_task=18899 p0=0
+INFO [           print_timings] prompt eval time     =   38357.46 ms /  1801 tokens (   21.30 ms per token,    46.95 tokens per second) | tid="535900505336" timestamp=1795843042 id_slot=0 id_task=18899 t_prompt_processing=38357.459 n_prompt_tokens_processed=1801 t_token=21.2978672959467 n_tokens_second=46.95305807405021
+INFO [           print_timings] generation eval time =   13647.15 ms /   256 runs   (   53.31 ms per token,    18.76 tokens per second) | tid="535900505336" timestamp=1795843042 id_slot=0 id_task=18899 t_token_generation=13647.153 n_decoded=256 t_token=53.30919140625 n_tokens_second=18.758491239894504
+INFO [           print_timings]           total time =   52004.61 ms | tid="535900505336" timestamp=1795843042 id_slot=0 id_task=18899 t_prompt_processing=38357.459 t_token_generation=13647.153 t_total=52004.612
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795843042 id_slot=0 id_task=18899 n_ctx=4096 n_past=2056 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795843042
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795843042 remote_addr="127.0.0.1" remote_port=59814 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795843042 id_slot=0 id_task=19156
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795843042 id_slot=0 id_task=19156 p0=0
+INFO [           print_timings] prompt eval time     =   28903.96 ms /  1471 tokens (   19.65 ms per token,    50.89 tokens per second) | tid="535900505336" timestamp=1795843084 id_slot=0 id_task=19156 t_prompt_processing=28903.961 n_prompt_tokens_processed=1471 t_token=19.64919170632223 n_tokens_second=50.89267868857144
+INFO [           print_timings] generation eval time =   12599.17 ms /   256 runs   (   49.22 ms per token,    20.32 tokens per second) | tid="535900505336" timestamp=1795843084 id_slot=0 id_task=19156 t_token_generation=12599.165 n_decoded=256 t_token=49.21548828125 n_tokens_second=20.3188068415645
+INFO [           print_timings]           total time =   41503.13 ms | tid="535900505336" timestamp=1795843084 id_slot=0 id_task=19156 t_prompt_processing=28903.961 t_token_generation=12599.165 t_total=41503.126000000004
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795843084 id_slot=0 id_task=19156 n_ctx=4096 n_past=1726 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795843084
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795843084 remote_addr="127.0.0.1" remote_port=35744 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795843084 id_slot=0 id_task=19413
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795843084 id_slot=0 id_task=19413 p0=0
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795843132 id_slot=0 id_task=19413 p0=2048
+INFO [           print_timings] prompt eval time     =   51558.44 ms /  2148 tokens (   24.00 ms per token,    41.66 tokens per second) | tid="535900505336" timestamp=1795843136 id_slot=0 id_task=19413 t_prompt_processing=51558.44 n_prompt_tokens_processed=2148 t_token=24.002998137802606 n_tokens_second=41.66146221646737
+INFO [           print_timings] generation eval time =     891.22 ms /    17 runs   (   52.42 ms per token,    19.07 tokens per second) | tid="535900505336" timestamp=1795843136 id_slot=0 id_task=19413 t_token_generation=891.224 n_decoded=17 t_token=52.42494117647059 n_tokens_second=19.074890263278366
+INFO [           print_timings]           total time =   52449.66 ms | tid="535900505336" timestamp=1795843136 id_slot=0 id_task=19413 t_prompt_processing=51558.44 t_token_generation=891.224 t_total=52449.664000000004
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795843136 id_slot=0 id_task=19413 n_ctx=4096 n_past=2164 n_system_tokens=0 n_cache_tokens=2048 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795843136
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795843136 remote_addr="127.0.0.1" remote_port=34420 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795843136 id_slot=0 id_task=19432
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795843136 id_slot=0 id_task=19432 p0=0
+INFO [           print_timings] prompt eval time     =   27560.16 ms /  1416 tokens (   19.46 ms per token,    51.38 tokens per second) | tid="535900505336" timestamp=1795843165 id_slot=0 id_task=19432 t_prompt_processing=27560.161 n_prompt_tokens_processed=1416 t_token=19.463390536723164 n_tokens_second=51.3785097264127
+INFO [           print_timings] generation eval time =    1166.89 ms /    28 runs   (   41.67 ms per token,    24.00 tokens per second) | tid="535900505336" timestamp=1795843165 id_slot=0 id_task=19432 t_token_generation=1166.888 n_decoded=28 t_token=41.674571428571426 n_tokens_second=23.99544772077526
+INFO [           print_timings]           total time =   28727.05 ms | tid="535900505336" timestamp=1795843165 id_slot=0 id_task=19432 t_prompt_processing=27560.161 t_token_generation=1166.888 t_total=28727.049
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795843165 id_slot=0 id_task=19432 n_ctx=4096 n_past=1443 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795843165
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795843165 remote_addr="127.0.0.1" remote_port=39742 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795843165 id_slot=0 id_task=19461
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795843165 id_slot=0 id_task=19461 p0=0
+INFO [           print_timings] prompt eval time     =   45242.50 ms /  1970 tokens (   22.97 ms per token,    43.54 tokens per second) | tid="535900505336" timestamp=1795843210 id_slot=0 id_task=19461 t_prompt_processing=45242.501 n_prompt_tokens_processed=1970 t_token=22.965736548223347 n_tokens_second=43.54312773292529
+INFO [           print_timings] generation eval time =     169.07 ms /     4 runs   (   42.27 ms per token,    23.66 tokens per second) | tid="535900505336" timestamp=1795843210 id_slot=0 id_task=19461 t_token_generation=169.072 n_decoded=4 t_token=42.268 n_tokens_second=23.65855966688748
+INFO [           print_timings]           total time =   45411.57 ms | tid="535900505336" timestamp=1795843210 id_slot=0 id_task=19461 t_prompt_processing=45242.501 t_token_generation=169.072 t_total=45411.573
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795843210 id_slot=0 id_task=19461 n_ctx=4096 n_past=1973 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795843210
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795843210 remote_addr="127.0.0.1" remote_port=53666 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795843210 id_slot=0 id_task=19466
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795843210 id_slot=0 id_task=19466 p0=0
+INFO [           print_timings] prompt eval time     =   37905.53 ms /  1764 tokens (   21.49 ms per token,    46.54 tokens per second) | tid="535900505336" timestamp=1795843262 id_slot=0 id_task=19466 t_prompt_processing=37905.526 n_prompt_tokens_processed=1764 t_token=21.48839342403628 n_tokens_second=46.53675034083422
+INFO [           print_timings] generation eval time =   13598.42 ms /   256 runs   (   53.12 ms per token,    18.83 tokens per second) | tid="535900505336" timestamp=1795843262 id_slot=0 id_task=19466 t_token_generation=13598.42 n_decoded=256 t_token=53.118828125 n_tokens_second=18.825716517065953
+INFO [           print_timings]           total time =   51503.95 ms | tid="535900505336" timestamp=1795843262 id_slot=0 id_task=19466 t_prompt_processing=37905.526 t_token_generation=13598.42 t_total=51503.945999999996
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795843262 id_slot=0 id_task=19466 n_ctx=4096 n_past=2019 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795843262
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795843262 remote_addr="127.0.0.1" remote_port=43846 status=200 method="POST" path="/completion" params={}
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795847238 remote_addr="127.0.0.1" remote_port=35124 status=200 method="GET" path="/health" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847238 id_slot=0 id_task=19723
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847238 id_slot=0 id_task=19723 p0=0
+INFO [           print_timings] prompt eval time     =    2123.03 ms /   247 tokens (    8.60 ms per token,   116.34 tokens per second) | tid="535900505336" timestamp=1795847247 id_slot=0 id_task=19723 t_prompt_processing=2123.035 n_prompt_tokens_processed=247 t_token=8.595283400809716 n_tokens_second=116.34287706043472
+INFO [           print_timings] generation eval time =    6670.24 ms /   256 runs   (   26.06 ms per token,    38.38 tokens per second) | tid="535900505336" timestamp=1795847247 id_slot=0 id_task=19723 t_token_generation=6670.24 n_decoded=256 t_token=26.055625 n_tokens_second=38.37942862625633
+INFO [           print_timings]           total time =    8793.27 ms | tid="535900505336" timestamp=1795847247 id_slot=0 id_task=19723 t_prompt_processing=2123.035 t_token_generation=6670.24 t_total=8793.275
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847247 id_slot=0 id_task=19723 n_ctx=4096 n_past=502 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847247
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795847247 remote_addr="127.0.0.1" remote_port=35126 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847247 id_slot=0 id_task=19980
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847247 id_slot=0 id_task=19980 p0=0
+INFO [           print_timings] prompt eval time     =    1712.25 ms /   213 tokens (    8.04 ms per token,   124.40 tokens per second) | tid="535900505336" timestamp=1795847255 id_slot=0 id_task=19980 t_prompt_processing=1712.254 n_prompt_tokens_processed=213 t_token=8.03875117370892 n_tokens_second=124.3974316894573
+INFO [           print_timings] generation eval time =    6516.52 ms /   256 runs   (   25.46 ms per token,    39.28 tokens per second) | tid="535900505336" timestamp=1795847255 id_slot=0 id_task=19980 t_token_generation=6516.515 n_decoded=256 t_token=25.45513671875 n_tokens_second=39.284801769043725
+INFO [           print_timings]           total time =    8228.77 ms | tid="535900505336" timestamp=1795847255 id_slot=0 id_task=19980 t_prompt_processing=1712.254 t_token_generation=6516.515 t_total=8228.769
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847255 id_slot=0 id_task=19980 n_ctx=4096 n_past=468 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847255
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795847255 remote_addr="127.0.0.1" remote_port=37166 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847255 id_slot=0 id_task=20237
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847255 id_slot=0 id_task=20237 p0=0
+INFO [           print_timings] prompt eval time     =    1581.87 ms /   191 tokens (    8.28 ms per token,   120.74 tokens per second) | tid="535900505336" timestamp=1795847263 id_slot=0 id_task=20237 t_prompt_processing=1581.865 n_prompt_tokens_processed=191 t_token=8.282015706806282 n_tokens_second=120.74355270519293
+INFO [           print_timings] generation eval time =    6548.89 ms /   256 runs   (   25.58 ms per token,    39.09 tokens per second) | tid="535900505336" timestamp=1795847263 id_slot=0 id_task=20237 t_token_generation=6548.893 n_decoded=256 t_token=25.58161328125 n_tokens_second=39.09057607140627
+INFO [           print_timings]           total time =    8130.76 ms | tid="535900505336" timestamp=1795847263 id_slot=0 id_task=20237 t_prompt_processing=1581.865 t_token_generation=6548.893 t_total=8130.758
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847263 id_slot=0 id_task=20237 n_ctx=4096 n_past=446 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847263
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795847263 remote_addr="127.0.0.1" remote_port=37168 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847263 id_slot=0 id_task=20494
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847263 id_slot=0 id_task=20494 p0=0
+INFO [           print_timings] prompt eval time     =    1875.38 ms /   216 tokens (    8.68 ms per token,   115.18 tokens per second) | tid="535900505336" timestamp=1795847273 id_slot=0 id_task=20494 t_prompt_processing=1875.381 n_prompt_tokens_processed=216 t_token=8.682319444444445 n_tokens_second=115.17659611566928
+INFO [           print_timings] generation eval time =    7477.30 ms /   256 runs   (   29.21 ms per token,    34.24 tokens per second) | tid="535900505336" timestamp=1795847273 id_slot=0 id_task=20494 t_token_generation=7477.301 n_decoded=256 t_token=29.20820703125 n_tokens_second=34.23695261164423
+INFO [           print_timings]           total time =    9352.68 ms | tid="535900505336" timestamp=1795847273 id_slot=0 id_task=20494 t_prompt_processing=1875.381 t_token_generation=7477.301 t_total=9352.682
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847273 id_slot=0 id_task=20494 n_ctx=4096 n_past=471 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847273
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795847273 remote_addr="127.0.0.1" remote_port=33510 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847282 id_slot=0 id_task=20751
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847282 id_slot=0 id_task=20751 p0=0
+INFO [           print_timings] prompt eval time     =    2515.14 ms /   247 tokens (   10.18 ms per token,    98.21 tokens per second) | tid="535900505336" timestamp=1795847293 id_slot=0 id_task=20751 t_prompt_processing=2515.139 n_prompt_tokens_processed=247 t_token=10.182748987854252 n_tokens_second=98.20530793725514
+INFO [           print_timings] generation eval time =    8025.76 ms /   256 runs   (   31.35 ms per token,    31.90 tokens per second) | tid="535900505336" timestamp=1795847293 id_slot=0 id_task=20751 t_token_generation=8025.764 n_decoded=256 t_token=31.350640625 n_tokens_second=31.89727482642151
+INFO [           print_timings]           total time =   10540.90 ms | tid="535900505336" timestamp=1795847293 id_slot=0 id_task=20751 t_prompt_processing=2515.139 t_token_generation=8025.764 t_total=10540.903
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847293 id_slot=0 id_task=20751 n_ctx=4096 n_past=502 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847293
+INFO [      log_server_request] request | tid="524604910848" timestamp=1795847293 remote_addr="127.0.0.1" remote_port=33934 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847293 id_slot=0 id_task=21008
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847293 id_slot=0 id_task=21008 p0=0
+INFO [           print_timings] prompt eval time     =    2564.72 ms /   213 tokens (   12.04 ms per token,    83.05 tokens per second) | tid="535900505336" timestamp=1795847303 id_slot=0 id_task=21008 t_prompt_processing=2564.716 n_prompt_tokens_processed=213 t_token=12.040920187793427 n_tokens_second=83.05013108663884
+INFO [           print_timings] generation eval time =    7920.57 ms /   256 runs   (   30.94 ms per token,    32.32 tokens per second) | tid="535900505336" timestamp=1795847303 id_slot=0 id_task=21008 t_token_generation=7920.567 n_decoded=256 t_token=30.93971484375 n_tokens_second=32.3209184392986
+INFO [           print_timings]           total time =   10485.28 ms | tid="535900505336" timestamp=1795847303 id_slot=0 id_task=21008 t_prompt_processing=2564.716 t_token_generation=7920.567 t_total=10485.283
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847303 id_slot=0 id_task=21008 n_ctx=4096 n_past=468 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847303
+INFO [      log_server_request] request | tid="524659387648" timestamp=1795847303 remote_addr="127.0.0.1" remote_port=48170 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847303 id_slot=0 id_task=21265
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847303 id_slot=0 id_task=21265 p0=0
+INFO [           print_timings] prompt eval time     =    2123.60 ms /   191 tokens (   11.12 ms per token,    89.94 tokens per second) | tid="535900505336" timestamp=1795847313 id_slot=0 id_task=21265 t_prompt_processing=2123.604 n_prompt_tokens_processed=191 t_token=11.118345549738219 n_tokens_second=89.94143917604224
+INFO [           print_timings] generation eval time =    7754.54 ms /   256 runs   (   30.29 ms per token,    33.01 tokens per second) | tid="535900505336" timestamp=1795847313 id_slot=0 id_task=21265 t_token_generation=7754.542 n_decoded=256 t_token=30.2911796875 n_tokens_second=33.012910369174605
+INFO [           print_timings]           total time =    9878.15 ms | tid="535900505336" timestamp=1795847313 id_slot=0 id_task=21265 t_prompt_processing=2123.604 t_token_generation=7754.542 t_total=9878.146
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847313 id_slot=0 id_task=21265 n_ctx=4096 n_past=446 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847313
+INFO [      log_server_request] request | tid="524587097344" timestamp=1795847313 remote_addr="127.0.0.1" remote_port=56188 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847313 id_slot=0 id_task=21522
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847313 id_slot=0 id_task=21522 p0=0
+INFO [           print_timings] prompt eval time     =    2402.25 ms /   216 tokens (   11.12 ms per token,    89.92 tokens per second) | tid="535900505336" timestamp=1795847323 id_slot=0 id_task=21522 t_prompt_processing=2402.254 n_prompt_tokens_processed=216 t_token=11.121546296296296 n_tokens_second=89.91555430857852
+INFO [           print_timings] generation eval time =    7772.27 ms /   256 runs   (   30.36 ms per token,    32.94 tokens per second) | tid="535900505336" timestamp=1795847323 id_slot=0 id_task=21522 t_token_generation=7772.273 n_decoded=256 t_token=30.36044140625 n_tokens_second=32.937597534209104
+INFO [           print_timings]           total time =   10174.53 ms | tid="535900505336" timestamp=1795847323 id_slot=0 id_task=21522 t_prompt_processing=2402.254 t_token_generation=7772.273 t_total=10174.527
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847323 id_slot=0 id_task=21522 n_ctx=4096 n_past=471 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847323
+INFO [      log_server_request] request | tid="524660423936" timestamp=1795847323 remote_addr="127.0.0.1" remote_port=37882 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847323 id_slot=0 id_task=21779
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847323 id_slot=0 id_task=21779 p0=0
+INFO [           print_timings] prompt eval time     =    2806.51 ms /   249 tokens (   11.27 ms per token,    88.72 tokens per second) | tid="535900505336" timestamp=1795847334 id_slot=0 id_task=21779 t_prompt_processing=2806.508 n_prompt_tokens_processed=249 t_token=11.271116465863454 n_tokens_second=88.72235532555047
+INFO [           print_timings] generation eval time =    7921.51 ms /   256 runs   (   30.94 ms per token,    32.32 tokens per second) | tid="535900505336" timestamp=1795847334 id_slot=0 id_task=21779 t_token_generation=7921.507 n_decoded=256 t_token=30.94338671875 n_tokens_second=32.317083100475706
+INFO [           print_timings]           total time =   10728.01 ms | tid="535900505336" timestamp=1795847334 id_slot=0 id_task=21779 t_prompt_processing=2806.508 t_token_generation=7921.507 t_total=10728.015
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847334 id_slot=0 id_task=21779 n_ctx=4096 n_past=504 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847334
+INFO [      log_server_request] request | tid="524641574144" timestamp=1795847334 remote_addr="127.0.0.1" remote_port=45824 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847334 id_slot=0 id_task=22036
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847334 id_slot=0 id_task=22036 p0=0
+INFO [           print_timings] prompt eval time     =    2087.23 ms /   190 tokens (   10.99 ms per token,    91.03 tokens per second) | tid="535900505336" timestamp=1795847344 id_slot=0 id_task=22036 t_prompt_processing=2087.232 n_prompt_tokens_processed=190 t_token=10.985431578947368 n_tokens_second=91.02965075276731
+INFO [           print_timings] generation eval time =    7741.63 ms /   256 runs   (   30.24 ms per token,    33.07 tokens per second) | tid="535900505336" timestamp=1795847344 id_slot=0 id_task=22036 t_token_generation=7741.632 n_decoded=256 t_token=30.24075 n_tokens_second=33.06796293081356
+INFO [           print_timings]           total time =    9828.86 ms | tid="535900505336" timestamp=1795847344 id_slot=0 id_task=22036 t_prompt_processing=2087.232 t_token_generation=7741.632 t_total=9828.864
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847344 id_slot=0 id_task=22036 n_ctx=4096 n_past=445 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847344
+INFO [      log_server_request] request | tid="524640537856" timestamp=1795847344 remote_addr="127.0.0.1" remote_port=50202 status=200 method="POST" path="/completion" params={}
+INFO [   launch_slot_with_task] slot is processing task | tid="535900505336" timestamp=1795847344 id_slot=0 id_task=22293
+INFO [            update_slots] kv cache rm [p0, end) | tid="535900505336" timestamp=1795847344 id_slot=0 id_task=22293 p0=0
+INFO [           print_timings] prompt eval time     =    2975.86 ms /   259 tokens (   11.49 ms per token,    87.03 tokens per second) | tid="535900505336" timestamp=1795847355 id_slot=0 id_task=22293 t_prompt_processing=2975.86 n_prompt_tokens_processed=259 t_token=11.489806949806951 n_tokens_second=87.03366421807478
+INFO [           print_timings] generation eval time =    7969.03 ms /   256 runs   (   31.13 ms per token,    32.12 tokens per second) | tid="535900505336" timestamp=1795847355 id_slot=0 id_task=22293 t_token_generation=7969.026 n_decoded=256 t_token=31.1290078125 n_tokens_second=32.124377558813336
+INFO [           print_timings]           total time =   10944.89 ms | tid="535900505336" timestamp=1795847355 id_slot=0 id_task=22293 t_prompt_processing=2975.86 t_token_generation=7969.026 t_total=10944.886
+INFO [            update_slots] slot released | tid="535900505336" timestamp=1795847355 id_slot=0 id_task=22293 n_ctx=4096 n_past=514 n_system_tokens=0 n_cache_tokens=0 truncated=false
+INFO [            update_slots] all slots are idle | tid="535900505336" timestamp=1795847355
+INFO [      log_server_request] request | tid="524622724352" timestamp=1795847355 remote_addr="127.0.0.1" remote_port=47112 status=200 method="POST" path="/completion" params={}

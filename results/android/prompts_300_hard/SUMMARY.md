@@ -22,5 +22,19 @@ Notes
 - 360M q4_k_m decode (26.7) is lower than in the easy set (32.6); it ran right after charging, possibly warmer phone. Treat with care.
 - Energy: Mac adb power logs have gaps from wireless-adb drops; phone syslog.csv is the backup. Not yet computed.
 
-Raw per-prompt outputs (`<stamp>/prompts_results.jsonl`) will be added to this folder from the phone.
-Rebuild this table with `python3 scripts/android/summarize_hard300.py`.
+## Files
+
+| Folder | What ran |
+|---|---|
+| `20261127-184127/` | SmolLM2-135M, all 4 weight types |
+| `20261127-215433/` | SmolLM2-360M fp16 (complete) and q8_0 (stopped at 103 prompts on low battery, not used) |
+| `20261128-013050/` | SmolLM2-360M q8_0 and q4_0 |
+| `20261128-080421/` | SmolLM2-360M q4_k_m |
+| `power/` | Mac-side battery voltage/current logs over wireless adb (`unix_ts,batt_uV,batt_uA`) |
+
+Each run folder has `prompts_results.jsonl` (one row per prompt), `meta.json`, the llama-server logs and
+the phone's own `syslog.csv`. Rebuild the table with `python3 scripts/android/summarize_hard300.py`.
+
+Power-log coverage: 135M is complete (`hard300-135m.csv`). 360M fp16 is split over `hard300-360m-a*.csv`
+with gaps from adb drops; 360M q8_0/q4_0 (`hard300-360m-b.csv`) covers only the first minutes; 360M
+q4_k_m is in `hard300-360m-c.csv`. Gaps can be filled from each run's `syslog.csv`.
