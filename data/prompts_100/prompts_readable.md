@@ -1,6 +1,6 @@
 # The 100 test prompts
 
-Source: `data/prompts.jsonl` (built by `data/make_prompts.py`). Each prompt is sent as-is; the model's answer counts as correct if the expected answer appears in it.
+Source: `data/prompts_100/prompts.jsonl` (built by `data/prompts_100/make_prompts.py`). Each prompt is sent as-is; the model's answer counts as correct if the expected answer appears in it.
 
 ## Short QA (34 prompts)
 

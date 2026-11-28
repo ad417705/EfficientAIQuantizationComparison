@@ -24,8 +24,8 @@ Results:
 - `results/pi5/raw/<stamp>/`: llama-bench CSVs, `events.log`, `power.csv` (power, temperature, clock,
   throttle flags at about 2 Hz). Rows are also appended to `results/benchmarks.csv`.
 - Energy per token: `python3 scripts/android/energy.py results/pi5/raw/<stamp> results/pi5/raw/<stamp>/power.csv`
-- `results/pi5/prompts/<stamp>/`: 100-prompt outputs, with `power.csv`. Summary:
-  `python3 scripts/android/summarize_prompts.py results/pi5/prompts/<stamp> results/pi5/prompts/<stamp>/power.csv`
+- `results/pi5/prompts_100/<stamp>/`: 100-prompt outputs, with `power.csv`. Summary:
+  `python3 scripts/android/summarize_prompts.py results/pi5/prompts_100/<stamp> results/pi5/prompts_100/<stamp>/power.csv`
 
 Notes:
 

@@ -68,7 +68,7 @@ KV-cache and flash-attention combination, 8 tests each); per-run files: `energy_
 
 Each model and weight type answered the same 100 prompts (34 QA, 33 arithmetic reasoning, 33 few-shot)
 3 times, greedily, with up to 128 new tokens, on battery. "Accuracy" means the expected answer appears in the output.
-Full data: `prompts_summary.csv` (per category) and `prompts/20261108-102450/prompts_results.jsonl`.
+Full data: `prompts_100/prompts_summary.csv` (per category) and `prompts_100/20261108-102450/prompts_results.jsonl`.
 
 | Model | Weights | Accuracy % | Time to first token | Decode tok/s | Avg response time | Peak memory | Energy per prompt |
 |---|---|---|---|---|---|---|---|

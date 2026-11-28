@@ -1,10 +1,10 @@
-"""Build the fixed 100-prompt workload set (data/prompts.jsonl).
+"""Build the fixed 100-prompt workload set (data/prompts_100/prompts.jsonl).
 
 Mix from the proposal: short QA, reasoning, few-shot. The models are *base* models,
 so every prompt is written as a completion ("Q: ... A:") rather than a chat turn.
 Deterministic: running it twice gives the same file.
 
-    python3 data/make_prompts.py
+    python3 data/prompts_100/make_prompts.py
 """
 import json
 import random

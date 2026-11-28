@@ -37,8 +37,19 @@ and bartowski's SmolLM2 GGUFs).
 Every sweep covers 3 models x 4 weight types x 4 KV/flash-attention settings. Each setting runs prefill of
 128/256/1024/2048 tokens, decode of 128/512 tokens, and decode of 128 tokens after a 1024- or 2048-token
 prompt, with 3 repetitions after a warm-up. A separate run sends a fixed set of 100 prompts
-([`data/prompts_readable.md`](data/prompts_readable.md)) through llama-server, 3 passes each, to
+([`data/prompts_100/prompts_readable.md`](data/prompts_100/prompts_readable.md)) through llama-server, 3 passes each, to
 measure end-to-end latency, peak memory, energy per answer and an accuracy proxy.
+
+### Prompt sets
+
+| Set | Folder | Prompts | What it tests | Results |
+|---|---|---|---|---|
+| 100 prompts | [`data/prompts_100/`](data/prompts_100/) | 34 short QA, 33 arithmetic, 33 few-shot | basic answers, 3 passes | [`results/android/prompts_100/`](results/android/prompts_100/) |
+| 300 hard prompts | [`data/prompts_300_hard/`](data/prompts_300_hard/) | 60 each: multi-step math, long-context logs (1.2k-2.1k tokens), Python tracing, logic puzzles, 16-shot tasks | harder reasoning and long prompts, 1 pass, `--n-predict 256` | [`results/android/prompts_300_hard/`](results/android/prompts_300_hard/) |
+
+Readable versions: [`prompts_readable.md`](data/prompts_100/prompts_readable.md) and
+[`prompts_300_hard.md`](data/prompts_300_hard/prompts_300_hard.md). Every hard-set answer is computed by
+the generator (code is executed, puzzles are brute-forced to a unique solution).
 
 ## Repository layout
 
@@ -47,10 +58,13 @@ scripts/            Pi 3 scripts
 scripts/android/    Pixel 7: Termux setup, model download, sweep, 100-prompt run, energy and summary tools
 scripts/pi5/        Raspberry Pi 5: setup, sweep, 100-prompt run, PMIC power logger
 scripts/compare_devices.py   builds the three-device table
-data/               the 100-prompt set
+data/prompts_100/        the original 100-prompt set (short QA, arithmetic, few-shot)
+data/prompts_300_hard/   the 300 long, hard prompts (multi-step math, long context, code tracing, logic, 16-shot)
 results/benchmarks.csv       shared table, one row per device x model x quant x test
 results/android/    Pixel 7 raw runs, power logs, energy tables, MLC results, SUMMARY.md
-results/pi5/        Pi 5 raw runs (with power.csv), energy and prompt summaries
+  prompts_100/        Pixel 7 runs and summary for the 100-prompt set
+  prompts_300_hard/   Pixel 7 runs and summary for the 300 hard prompts
+results/pi5/        Pi 5 raw runs (with power.csv), energy and prompt summaries (prompts_100/)
 notes/              setup log and planning
 ```
 

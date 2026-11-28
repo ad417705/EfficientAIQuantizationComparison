@@ -1,10 +1,10 @@
-"""Summarize a 100-prompt llama-server run (results/android/prompts/<stamp>) with the Mac-side
+"""Summarize a 100-prompt llama-server run (results/android/prompts_100/<stamp>) with the Mac-side
 adb power log. One row per model x weight type: accuracy (exact-answer match, averaged over
 passes and per category), time to first token, decode speed (total tokens / total decode time),
 end-to-end latency, peak server memory, and whole-phone energy per prompt and per generated token.
 
-    python3 scripts/android/summarize_prompts.py results/android/prompts/20261108-102450 \
-        results/android/power/prompts.csv > results/android/prompts_summary.csv
+    python3 scripts/android/summarize_prompts.py results/android/prompts_100/20261108-102450 \
+        results/android/prompts_100/power_prompts.csv > results/android/prompts_100/prompts_summary.csv
 """
 import csv, json, sys, bisect, statistics as st
 from collections import defaultdict
