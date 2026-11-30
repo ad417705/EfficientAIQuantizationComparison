@@ -1,0 +1,13 @@
+model,quant,prompts,acc,power_W,J_per_prompt,J_per_gen_token,J_per_correct
+qwen2.5-0.5b-instruct,fp16,300,24.7,6.10,282.5,1.526,1145.2
+qwen2.5-0.5b-instruct,q4_0,300,19.7,6.81,127.7,0.668,649.1
+qwen2.5-0.5b-instruct,q4_k_m,300,22.3,6.85,150.8,0.795,675.2
+qwen2.5-0.5b-instruct,q8_0,300,24.7,6.45,141.7,0.756,574.6
+smollm2-135m-instruct,fp16,300,12.7,7.10,69.2,0.708,546.2
+smollm2-135m-instruct,q4_0,300,11.3,6.69,43.8,0.414,386.8
+smollm2-135m-instruct,q4_k_m,300,12.3,6.80,47.8,0.480,387.8
+smollm2-135m-instruct,q8_0,300,12.7,6.61,44.3,0.459,349.8
+smollm2-360m-instruct,fp16,300,13.3,6.57,214.5,1.661,1609.0
+smollm2-360m-instruct,q4_0,300,13.3,6.65,111.8,0.883,838.2
+smollm2-360m-instruct,q4_k_m,300,15.3,6.87,133.0,0.944,867.6
+smollm2-360m-instruct,q8_0,300,14.0,6.41,123.1,0.952,879.4

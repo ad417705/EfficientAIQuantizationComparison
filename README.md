@@ -7,6 +7,8 @@ models on edge hardware.
 **Results at a glance:** [`results/SUMMARY_3devices.md`](results/SUMMARY_3devices.md) compares all
 three devices. Per-device detail is in [`results/android/SUMMARY.md`](results/android/SUMMARY.md)
 (Pixel 7, including the MLC LLM GPU runs) and in `results/pi5/`.
+The 300 hard prompts on the Pi 5, with a Pi 5 vs Pixel 7 comparison, are in
+[`results/pi5/prompts_300_hard/SUMMARY.md`](results/pi5/prompts_300_hard/SUMMARY.md).
 
 ## Hardware
 
@@ -47,10 +49,12 @@ scripts/            Pi 3 scripts
 scripts/android/    Pixel 7: Termux setup, model download, sweep, 100-prompt run, energy and summary tools
 scripts/pi5/        Raspberry Pi 5: setup, sweep, 100-prompt run, PMIC power logger
 scripts/compare_devices.py   builds the three-device table
-data/               the 100-prompt set
+data/               the 100-prompt set; data/prompts_300_hard/ the 300 harder prompts
 results/benchmarks.csv       shared table, one row per device x model x quant x test
 results/android/    Pixel 7 raw runs, power logs, energy tables, MLC results, SUMMARY.md
 results/pi5/        Pi 5 raw runs (with power.csv), energy and prompt summaries
+results/pi5/prompts/           Pi 5, 100 prompts x 3 passes
+results/pi5/prompts_300_hard/  Pi 5, 300 hard prompts x 1 pass (SUMMARY.md)
 notes/              setup log and planning
 ```
 
@@ -66,6 +70,7 @@ bash scripts/pi5/01_get_models.sh                # 12 GGUF files into ./models (
 PILOT=1 bash scripts/pi5/02_bench_sweep.sh       # 3-minute pipeline check
 nohup bash scripts/pi5/02_bench_sweep.sh > sweep-pi5.log 2>&1 &     # full sweep (~8 h)
 nohup bash scripts/pi5/03_run_prompts.sh > prompts-pi5.log 2>&1 &   # 100 prompts (~3.5 h)
+nohup bash scripts/pi5/03_run_prompts.sh --prompts data/prompts_300_hard/prompts_300_hard.jsonl --runs 1 --n-predict 256 > hard-pi5.log 2>&1 &   # 300 hard prompts (~21 h)
 
 d=results/pi5/raw/<stamp>
 python3 scripts/android/energy.py $d $d/power.csv > results/pi5/energy_pi5.csv

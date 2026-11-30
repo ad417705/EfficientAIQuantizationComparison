@@ -10,6 +10,11 @@ Standard library only, so it runs in Termux / Pi OS without extra installs.
     python3 scripts/android/03_run_prompts.py                                   # full
     python3 scripts/android/03_run_prompts.py --models smollm2-135m-instruct \
         --quants q4_0 --runs 1                                                   # pilot
+    python3 scripts/android/03_run_prompts.py --prompts data/prompts_300_hard/prompts_300_hard.jsonl \
+        --runs 1 --n-predict 256                                                 # 300 hard prompts
+
+Results go to results/android/prompts/<stamp> or results/android/prompts_300_hard/<stamp>,
+named after the folder of the prompt file.
 """
 import argparse
 import json
@@ -131,7 +136,10 @@ def main():
     args = ap.parse_args()
 
     prompts = [json.loads(l) for l in open(args.prompts)]
-    out_dir = ROOT / args.results_dir / "prompts" / time.strftime("%Y%m%d-%H%M%S")
+    # results go next to their prompt set: prompts_100/ or prompts_300_hard/
+    set_name = Path(args.prompts).resolve().parent.name
+    sub = set_name if set_name.startswith("prompts_") else "prompts"
+    out_dir = ROOT / args.results_dir / sub / time.strftime("%Y%m%d-%H%M%S")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "meta.json").write_text(json.dumps({**vars(args), "platform": platform.platform()}, indent=2))
 
