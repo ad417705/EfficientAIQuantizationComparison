@@ -20,7 +20,7 @@ trap 'rm -f "$TMP/run"; rm -rf "$TMP"' EXIT
 # ---------- which device is this? ----------
 if [ -n "$TERMUX_VERSION" ] || [ -d /data/data/com.termux ]; then
   DEV=pixel; NAME="Google Pixel 7"
-elif vcgencmd pmic_read_adc >/dev/null 2>&1; then
+elif vcgencmd pmic_read_adc 2>/dev/null | grep -q "_A="; then
   DEV=pi5; NAME="Raspberry Pi 5"
 else
   DEV=pi3; NAME="Raspberry Pi 3"
@@ -94,7 +94,7 @@ fi
 echo "=== $NAME: Qwen2.5-0.5B, 4-bit (Q4_0), 4 threads ==="
 echo "$PROMPT"
 touch "$TMP/run"; sampler & SPID=$!
-"${RUN[@]}" -m "$MODEL" -t 4 -n $N_PREDICT --temp 0 --no-display-prompt -p "$PROMPT" 2> "$TMP/log" &
+"${RUN[@]}" -m "$MODEL" -t 4 -c 512 -b 128 -n $N_PREDICT --temp 0 --no-display-prompt -p "$PROMPT" 2> "$TMP/log" &
 LPID=$!
 PEAK_KB=0
 while kill -0 $LPID 2>/dev/null; do
@@ -127,7 +127,7 @@ if [ $QUICK = 0 ]; then
   echo "Quick accuracy check (5 questions from our 100-prompt set):"
   ok=0
   while IFS='|' read -r q a; do
-    out=$("${RUN[@]}" -m "$MODEL" -t 4 -n 12 --temp 0 --no-display-prompt -p "Q: $q
+    out=$("${RUN[@]}" -m "$MODEL" -t 4 -c 512 -b 128 -n 12 --temp 0 --no-display-prompt -p "Q: $q
 A:" 2>/dev/null | awk 'BEGIN{RS=""} NR==1' | sed '/^Q:/,$d' | tr '\n' ' ')
     if echo "$out" | grep -qiw -- "$a"; then ok=$((ok+1)); mark="correct"; else mark="WRONG"; fi
     printf "  %-48s -> %-24s [%s]\n" "$q" "$(echo "$out" | cut -c1-24)" "$mark"

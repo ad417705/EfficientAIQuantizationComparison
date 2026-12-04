@@ -1,0 +1,193 @@
+[1794976573] Log start
+[1794976573] Cmd: /home/pi/llama.cpp/llama-cli -m ./models/qwen2.5-0.5b-instruct-q4_0.gguf -t 4 -c 512 -b 128 -n 12 --temp 0 --no-display-prompt -p "Q: Which planet is known as the Red Planet?
+A:"
+[1794976573] main: build = 1 (2fb9267)
+[1794976573] main: built with cc (Raspbian 8.3.0-6+rpi1) 8.3.0 for arm-linux-gnueabihf
+[1794976573] main: seed  = 1794976573
+[1794976573] main: llama backend init
+[1794976573] main: load the model and apply lora adapter, if any
+[1794976573] llama_model_loader: loaded meta data with 38 key-value pairs and 290 tensors from ./models/qwen2.5-0.5b-instruct-q4_0.gguf (version GGUF V3 (latest))
+[1794976573] llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+[1794976573] llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+[1794976573] llama_model_loader: - kv   1:                               general.type str              = model
+[1794976573] llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 0.5B Instruct
+[1794976573] llama_model_loader: - kv   3:                           general.finetune str              = Instruct
+[1794976573] llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5
+[1794976573] llama_model_loader: - kv   5:                         general.size_label str              = 0.5B
+[1794976573] llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+[1794976573] llama_model_loader: - kv   7:                       general.license.link str              = https://huggingface.co/Qwen/Qwen2.5-0...
+[1794976574] llama_model_loader: - kv   8:                   general.base_model.count u32              = 1
+[1794976574] llama_model_loader: - kv   9:                  general.base_model.0.name str              = Qwen2.5 0.5B
+[1794976574] llama_model_loader: - kv  10:          general.base_model.0.organization str              = Qwen
+[1794976574] llama_model_loader: - kv  11:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen2.5-0.5B
+[1794976574] llama_model_loader: - kv  12:                               general.tags arr[str,2]       = ["chat", "text-generation"]
+[1794976574] llama_model_loader: - kv  13:                          general.languages arr[str,1]       = ["en"]
+[1794976574] llama_model_loader: - kv  14:                          qwen2.block_count u32              = 24
+[1794976574] llama_model_loader: - kv  15:                       qwen2.context_length u32              = 32768
+[1794976574] llama_model_loader: - kv  16:                     qwen2.embedding_length u32              = 896
+[1794976574] llama_model_loader: - kv  17:                  qwen2.feed_forward_length u32              = 4864
+[1794976574] llama_model_loader: - kv  18:                 qwen2.attention.head_count u32              = 14
+[1794976574] llama_model_loader: - kv  19:              qwen2.attention.head_count_kv u32              = 2
+[1794976574] llama_model_loader: - kv  20:                       qwen2.rope.freq_base f32              = 1000000.000000
+[1794976574] llama_model_loader: - kv  21:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+[1794976574] llama_model_loader: - kv  22:                          general.file_type u32              = 2
+[1794976574] llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+[1794976574] llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = qwen2
+[1794976574] llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+[1794976574] llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+[1794976574] llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+[1794976574] llama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 151645
+[1794976574] llama_model_loader: - kv  29:            tokenizer.ggml.padding_token_id u32              = 151643
+[1794976574] llama_model_loader: - kv  30:                tokenizer.ggml.bos_token_id u32              = 151643
+[1794976574] llama_model_loader: - kv  31:               tokenizer.ggml.add_bos_token bool             = false
+[1794976574] llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+[1794976574] llama_model_loader: - kv  33:               general.quantization_version u32              = 2
+[1794976574] llama_model_loader: - kv  34:                      quantize.imatrix.file str              = /models_out/Qwen2.5-0.5B-Instruct-GGU...
+[1794976574] llama_model_loader: - kv  35:                   quantize.imatrix.dataset str              = /training_dir/calibration_datav3.txt
+[1794976574] llama_model_loader: - kv  36:             quantize.imatrix.entries_count i32              = 168
+[1794976574] llama_model_loader: - kv  37:              quantize.imatrix.chunks_count i32              = 128
+[1794976574] llama_model_loader: - type  f32:  121 tensors
+[1794976574] llama_model_loader: - type q4_0:  165 tensors
+[1794976574] llama_model_loader: - type q4_1:    3 tensors
+[1794976574] llama_model_loader: - type q8_0:    1 tensors
+[1794976576] llm_load_vocab: special tokens cache size = 22
+[1794976577] llm_load_vocab: token to piece cache size = 0.9310 MB
+[1794976577] llm_load_print_meta: format           = GGUF V3 (latest)
+[1794976577] llm_load_print_meta: arch             = qwen2
+[1794976577] llm_load_print_meta: vocab type       = BPE
+[1794976577] llm_load_print_meta: n_vocab          = 151936
+[1794976577] llm_load_print_meta: n_merges         = 151387
+[1794976577] llm_load_print_meta: vocab_only       = 0
+[1794976577] llm_load_print_meta: n_ctx_train      = 32768
+[1794976577] llm_load_print_meta: n_embd           = 896
+[1794976577] llm_load_print_meta: n_layer          = 24
+[1794976577] llm_load_print_meta: n_head           = 14
+[1794976577] llm_load_print_meta: n_head_kv        = 2
+[1794976577] llm_load_print_meta: n_rot            = 64
+[1794976577] llm_load_print_meta: n_swa            = 0
+[1794976577] llm_load_print_meta: n_embd_head_k    = 64
+[1794976577] llm_load_print_meta: n_embd_head_v    = 64
+[1794976577] llm_load_print_meta: n_gqa            = 7
+[1794976577] llm_load_print_meta: n_embd_k_gqa     = 128
+[1794976577] llm_load_print_meta: n_embd_v_gqa     = 128
+[1794976577] llm_load_print_meta: f_norm_eps       = 0.0e+00
+[1794976577] llm_load_print_meta: f_norm_rms_eps   = 1.0e-06
+[1794976577] llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+[1794976577] llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+[1794976577] llm_load_print_meta: f_logit_scale    = 0.0e+00
+[1794976577] llm_load_print_meta: n_ff             = 4864
+[1794976577] llm_load_print_meta: n_expert         = 0
+[1794976577] llm_load_print_meta: n_expert_used    = 0
+[1794976577] llm_load_print_meta: causal attn      = 1
+[1794976577] llm_load_print_meta: pooling type     = 0
+[1794976577] llm_load_print_meta: rope type        = 2
+[1794976577] llm_load_print_meta: rope scaling     = linear
+[1794976577] llm_load_print_meta: freq_base_train  = 1000000.0
+[1794976577] llm_load_print_meta: freq_scale_train = 1
+[1794976577] llm_load_print_meta: n_ctx_orig_yarn  = 32768
+[1794976577] llm_load_print_meta: rope_finetuned   = unknown
+[1794976577] llm_load_print_meta: ssm_d_conv       = 0
+[1794976577] llm_load_print_meta: ssm_d_inner      = 0
+[1794976577] llm_load_print_meta: ssm_d_state      = 0
+[1794976577] llm_load_print_meta: ssm_dt_rank      = 0
+[1794976577] llm_load_print_meta: model type       = 1B
+[1794976577] llm_load_print_meta: model ftype      = Q4_0
+[1794976577] llm_load_print_meta: model params     = 494.03 M
+[1794976577] llm_load_print_meta: model size       = 330.95 MiB (5.62 BPW) 
+[1794976577] llm_load_print_meta: general.name     = Qwen2.5 0.5B Instruct
+[1794976577] llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+[1794976577] llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+[1794976577] llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+[1794976577] llm_load_print_meta: LF token         = 148848 'ÄĬ'
+[1794976577] llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+[1794976577] llm_load_print_meta: max token length = 256
+[1794976577] llm_load_tensors: ggml ctx size =    0.10 MiB
+[1794976577] llm_load_tensors:        CPU buffer size =   330.95 MiB
+[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] .[1794976577] 
+[1794976578] llama_new_context_with_model: n_ctx      = 512
+[1794976578] llama_new_context_with_model: n_batch    = 128
+[1794976578] llama_new_context_with_model: n_ubatch   = 128
+[1794976578] llama_new_context_with_model: flash_attn = 0
+[1794976578] llama_new_context_with_model: freq_base  = 1000000.0
+[1794976578] llama_new_context_with_model: freq_scale = 1
+[1794976578] llama_kv_cache_init:        CPU KV buffer size =     6.00 MiB
+[1794976578] llama_new_context_with_model: KV self size  =    6.00 MiB, K (f16):    3.00 MiB, V (f16):    3.00 MiB
+[1794976578] llama_new_context_with_model:        CPU  output buffer size =     0.58 MiB
+[1794976578] llama_new_context_with_model:        CPU compute buffer size =    74.63 MiB
+[1794976578] llama_new_context_with_model: graph nodes  = 846
+[1794976578] llama_new_context_with_model: graph splits = 1
+[1794976578] warming up the model with an empty run
+[1794976578] n_ctx: 512
+[1794976578] 
+[1794976578] system_info: n_threads = 4 / 4 | AVX = 0 | AVX_VNNI = 0 | AVX2 = 0 | AVX512 = 0 | AVX512_VBMI = 0 | AVX512_VNNI = 0 | AVX512_BF16 = 0 | FMA = 0 | NEON = 1 | SVE = 0 | ARM_FMA = 1 | F16C = 0 | FP16_VA = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 0 | SSSE3 = 0 | VSX = 0 | MATMUL_INT8 = 0 | LLAMAFILE = 1 | 
+[1794976578] add_bos: 0
+[1794976578] tokenize the prompt
+[1794976578] prompt: "Q: Which planet is known as the Red Planet?
+A:"
+[1794976578] tokens: [ 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25 ]
+[1794976578] recalculate the cached logits (check): embd_inp.empty() false, n_matching_session_tokens 0, embd_inp.size() 13, session_tokens.size() 0, embd_inp.size() 13
+[1794976578] sampling: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	top_k = 40, tfs_z = 1.000, top_p = 0.950, min_p = 0.050, typical_p = 1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000
+[1794976578] sampling order: 
+CFG -> Penalties -> top_k -> tfs_z -> typical_p -> top_p -> min_p -> temperature 
+[1794976578] generate: n_ctx = 512, n_batch = 128, n_predict = 12, n_keep = 0
+[1794976578] 
+
+[1794976578] embd_inp.size(): 13, n_consumed: 0
+[1794976578] eval: [ 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25 ]
+[1794976581] n_past = 13
+[1794976581] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048 ]
+[1794976581] n_remain: 11
+[1794976581] eval: [ ' Mars':21048 ]
+[1794976582] n_past = 14
+[1794976582] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198 ]
+[1794976582] n_remain: 10
+[1794976582] eval: [ '':198 ]
+[1794976582] n_past = 15
+[1794976582] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838 ]
+[1794976582] n_remain: 9
+[1794976582] eval: [ 'What':3838 ]
+[1794976583] n_past = 16
+[1794976583] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374 ]
+[1794976583] n_remain: 8
+[1794976583] eval: [ ' is':374 ]
+[1794976583] n_past = 17
+[1794976583] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279 ]
+[1794976583] n_remain: 7
+[1794976583] eval: [ ' the':279 ]
+[1794976584] n_past = 18
+[1794976584] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429 ]
+[1794976584] n_remain: 6
+[1794976584] eval: [ ' most':1429 ]
+[1794976584] n_past = 19
+[1794976584] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429, ' popular':5411 ]
+[1794976584] n_remain: 5
+[1794976584] eval: [ ' popular':5411 ]
+[1794976584] n_past = 20
+[1794976584] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429, ' popular':5411, ' question':3405 ]
+[1794976584] n_remain: 4
+[1794976584] eval: [ ' question':3405 ]
+[1794976585] n_past = 21
+[1794976585] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429, ' popular':5411, ' question':3405, ' in':304 ]
+[1794976585] n_remain: 3
+[1794976585] eval: [ ' in':304 ]
+[1794976585] n_past = 22
+[1794976585] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429, ' popular':5411, ' question':3405, ' in':304, ' the':279 ]
+[1794976585] n_remain: 2
+[1794976585] eval: [ ' the':279 ]
+[1794976586] n_past = 23
+[1794976586] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429, ' popular':5411, ' question':3405, ' in':304, ' the':279, ' world':1879 ]
+[1794976586] n_remain: 1
+[1794976586] eval: [ ' world':1879 ]
+[1794976586] n_past = 24
+[1794976586] last: [ '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, '!':0, 'Q':48, ':':25, ' Which':15920, ' planet':11580, ' is':374, ' known':3881, ' as':438, ' the':279, ' Red':3731, ' Planet':28835, '?':5267, 'A':32, ':':25, ' Mars':21048, '':198, 'What':3838, ' is':374, ' the':279, ' most':1429, ' popular':5411, ' question':3405, ' in':304, ' the':279, ' world':1879, ' of':315 ]
+[1794976586] n_remain: 0
+[1794976586] 
+[1794976586] llama_print_timings:        load time =     936.90 ms
+[1794976586] llama_print_timings:      sample time =      26.64 ms /    12 runs   (    2.22 ms per token,   450.52 tokens per second)
+[1794976586] llama_print_timings: prompt eval time =    3260.83 ms /    13 tokens (  250.83 ms per token,     3.99 tokens per second)
+[1794976586] llama_print_timings:        eval time =    4432.15 ms /    11 runs   (  402.92 ms per token,     2.48 tokens per second)
+[1794976586] llama_print_timings:       total time =    7843.53 ms /    24 tokens
+[1794976586] Log end
