@@ -14,8 +14,8 @@ The 300 hard prompts on the Pi 5, with a Pi 5 vs Pixel 7 comparison, are in
 
 | Device | CPU | RAM | OS | Energy measurement |
 |---|---|---|---|---|
-| Raspberry Pi 3 | 4x Cortex-A53 | 1 GB | Raspbian Buster 32-bit | none |
-| Raspberry Pi 5 | 4x Cortex-A76 | 4 GB | Raspberry Pi OS (Debian 13) 64-bit | PMIC rails (`vcgencmd pmic_read_adc`) |
+| Raspberry Pi 3, Andrew Dana | 4x Cortex-A53 | 1 GB | Raspbian Buster 32-bit | none |
+| Raspberry Pi 5, Hung Nguyen | 4x Cortex-A76 | 4 GB | Raspberry Pi OS (Debian 13) 64-bit | PMIC rails (`vcgencmd pmic_read_adc`) |
 | Pixel 7 (Tensor G2), Hung Nguyen | 2x X1 + 2x A78 used | 8 GB | Android 13, Termux | battery voltage and current over adb |
 
 ## Runtimes
